@@ -298,8 +298,8 @@ def validate(root):
         description = profile['narrative'].get('meta_description', '')
         require(50 <= len(description) <= 160 and f'name="description" content="{escape(description, quote=True)}"' in home_text, 'Search description is present and fits a result snippet')
         metas = {a.get('property') or a.get('name'): a.get('content', '') for t, a in home.tags if t == 'meta'}
-        page_title = f"{profile['person']['name']} · {profile['narrative']['field']}"
-        require(f'<title>{escape(page_title, quote=True)}</title>' in home_text and metas.get('og:title') == page_title, 'Page and link-preview titles state the current field')
+        page_title = ' '.join(filter(None, (profile['person']['name'], profile['person'].get('name_zh')))) + f" · {profile['narrative']['field']}"
+        require(f'<title>{escape(page_title, quote=True)}</title>' in home_text and metas.get('og:title') == page_title, 'Page and link-preview titles carry both names and the current field')
         require(re.fullmatch(re.escape(SITE_URL) + r'social-card\.png\?v=[0-9a-f]{10}', metas.get('og:image', '')) and metas.get('twitter:card') == 'summary_large_image', 'Link previews use the social card, at a URL that changes with the card')
         card = root / 'dist' / 'social-card.png'
         require(card.is_file() and png_dimensions(card.read_bytes()) == (1200, 630), 'Social card is a 1200×630 PNG')
@@ -336,6 +336,8 @@ def validate(root):
         sitemap = (root / 'dist' / 'sitemap.xml').read_text(encoding='utf-8') if (root / 'dist' / 'sitemap.xml').is_file() else ''
         require(f'Sitemap: {SITE_URL}sitemap.xml' in robots, 'robots.txt points to the sitemap')
         require(f'<loc>{SITE_URL}</loc>' in sitemap and all(f'<loc>{SITE_URL}{cv["path"]}</loc>' in sitemap for cv in profile['cvs']), 'Sitemap lists the homepage and public CVs')
+        ownership = sorted(path.name for path in (root / 'dist').glob('google*.html'))
+        require(len(ownership) == 1 and (root / 'dist' / ownership[0]).read_text(encoding='utf-8') == f'google-site-verification: {ownership[0]}' and ownership[0] not in sitemap, 'Search Console ownership file is deployed verbatim and stays out of the sitemap')
         require((root / 'dist' / '404.html').is_file(), 'Custom 404 page exists')
         require(not DASH_RANGE.search(home_text), 'Date ranges use en dashes on the homepage')
         news = profile.get('news', [])

@@ -9,7 +9,7 @@ Source for <https://hanyuyuan6.github.io/>: a static, research-first homepage pl
 | `profile.json` | Single source of truth: identity, news, selected research, publications, education, code, awards |
 | `template.html`, `style.css` | Homepage markup and styles |
 | `theme.json` | The one colour source: five light palettes (`selected` picks one) and the automatic dark palette, used by the site, icons, social card and CVs |
-| `build_site.py` | Builds `dist/`: homepage, 404 page, sitemap, robots.txt, YH monogram icons, the type-only link-preview card, `publications.bib` and responsive figure previews |
+| `build_site.py` | Builds `dist/`: homepage, 404 page, sitemap, robots.txt, the Search Console ownership file, YH monogram icons, the type-only link-preview card, `publications.bib` and responsive figure previews |
 | `build_cv.py`, `cv-variants.json` | Builds the CVs (same content model, variant-specific selection) and each English CV's link-preview card |
 | `research-figures.json` | Reviewed paper figures: source, hash and alt text (previews show the whole figure) |
 | `fonts/` | Noto Sans 2.015 (SIL Open Font License 1.1, see `fonts/OFL.txt`) for reproducible PDFs |

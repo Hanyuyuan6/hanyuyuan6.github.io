@@ -2,7 +2,7 @@
 """Build the public academic website from the shared, reviewed profile.
 
 Requires Pillow for derived images. This builder writes index.html, a Lift
-research page, 404.html, styles, scripts, robots.txt, sitemap.xml, icons, a social card, responsive previews
+research page, 404.html, styles, scripts, robots.txt, sitemap.xml, the Search Console ownership file, icons, a social card, responsive previews
 and the reviewed full-size images, preserving separately generated CVs.
 """
 
@@ -26,6 +26,9 @@ from PIL import Image, ImageDraw, ImageFont
 
 SOURCE_DIR = Path(__file__).resolve().parent
 SITE_URL = "https://hanyuyuan6.github.io/"
+# Google Search Console fetches this file to confirm ownership of the URL-prefix property;
+# it has to stay deployed, or the property loses its verification.
+SEARCH_CONSOLE_FILE = "google91fdac41441d2559.html"
 TOKENS = re.compile(r"@@([A-Z_]+)@@")
 THEME_KEYS = ("bg", "ink", "muted", "link", "hover", "line", "tint", "wash", "accent")
 # The mark: a Y whose two arms carry light into one gold pixel, the single detector a
@@ -707,6 +710,7 @@ def write_support_files(profile: dict[str, Any], output_dir: Path, style_version
         encoding="utf-8", newline="\n",
     )
     (output_dir / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE_URL}sitemap.xml\n", encoding="utf-8", newline="\n")
+    (output_dir / SEARCH_CONSOLE_FILE).write_text(f"google-site-verification: {SEARCH_CONSOLE_FILE}", encoding="utf-8", newline="\n")
     name = e(profile["person"]["name"])
     (output_dir / "404.html").write_text(
         '<!doctype html>\n<html lang="en">\n<head>\n  <meta charset="utf-8">\n'
@@ -879,7 +883,7 @@ def build(profile: dict[str, Any], output_dir: Path, *, source_dir: Path | None 
     direction = str(narrative.get("long_term") or narrative.get("direction", "") or "").strip()
     welcome = str(narrative.get("welcome", "") or "").strip()
     updated = date.fromisoformat(str(profile.get("updated", "2026-10-11"))).strftime("%B %Y")
-    title = f'{person["name"]} · {narrative["field"]}'
+    title = " ".join(filter(None, (person["name"], name_zh))) + f' · {narrative["field"]}'
     structured = {
         "@context": "https://schema.org",
         "@type": "Person",
