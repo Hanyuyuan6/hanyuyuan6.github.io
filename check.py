@@ -357,6 +357,9 @@ def validate(root):
         require('overleaf.com/project/' not in home_text, 'Private Overleaf editor is not a public CV link')
         image_metadata = json.loads((root / 'research-figures.json').read_text(encoding='utf-8'))
         figures = image_metadata['figures']
+        credits = home_text[home_text.find('class="figure-credits"'):]
+        credits = credits[:credits.find('</details>')]
+        require(all(f'href="{escape(fig["source_url"], quote=True)}"' in credits for fig in figures), 'Figure credits link the reviewed source of every research figure')
         portrait = image_metadata.get('portrait')
         selected = set(profile['selected_project_ids'])
         expected_figure_ids = {p['publication_id'] for p in profile['projects'] if p['id'] in selected}

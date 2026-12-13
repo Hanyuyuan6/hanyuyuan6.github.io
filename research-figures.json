@@ -4,11 +4,11 @@
     {
       "path": "assets/research/lift.webp",
       "width": 2150,
-      "height": 1226,
-      "sha256": "4937a27ac52c5f8eb21a8e9bff1e0aee9022731a5f728ea75546a0910c42655c",
+      "height": 1222,
+      "sha256": "e42483e2825a7bc65db7ed82b485413d9fcbf0e550f25320e8f7186da93429ec",
       "id": "lift",
-      "source_url": "https://arxiv.org/abs/2607.22077v2",
-      "source_title": "The Lift Spectrum: How Measurement-to-Space Adaptivity Shapes Robustness in Image-Free Single-Pixel Sensing",
+      "source_url": "https://arxiv.org/abs/2607.22077v3",
+      "source_title": "The Lift Spectrum: How Measurement-to-Space Mapping Shapes Noise Robustness in Single-Pixel Sensing",
       "figure": "Fig. 1 (a–i)",
       "alt": "Complete STSF+TPLS architecture showing acquisition and temporal encoding, content-adaptive lift, spatial decoding, loss composition, training schedule and auxiliary-head comparisons."
     },
