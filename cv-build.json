@@ -1,11 +1,11 @@
 {
   "schema_version": 2,
-  "built_at": "2026-12-13T09:53:39.353539+00:00",
-  "source_fingerprint": "bed226fd05b4c8d44b2ebb40190487b20a2a53b69ce6a62827e9be22ce34f436",
+  "built_at": "2026-12-13T21:27:29.742669+00:00",
+  "source_fingerprint": "c38b6148394ac016d246128190166dc266bf5508361ed4a98c3c6889a79a37c6",
   "inputs": {
     "profile": {
       "path": "profile.json",
-      "sha256": "523fc495c46dfb7902edb8bd1d44098f3af186d013b179c457c713d2d030ef7a"
+      "sha256": "992692c6e739deca3df3a0393abc8baa1e14c794c47b7ba267413fbc4a47ff5a"
     },
     "template": {
       "path": "build_cv.py",
@@ -13,7 +13,7 @@
     },
     "variants": {
       "path": "cv-variants.json",
-      "sha256": "bd76fc08b42eccfb3cbcde6157871e0fe9ab8f200c83bf24f9168a7717b7a67b"
+      "sha256": "40f1d73fd34f661683b8289f779412b036b0ba7b62614033ca055e388373f3e1"
     },
     "theme": {
       "path": "theme.json",
@@ -70,17 +70,17 @@
       },
       "pdf": {
         "path": "Yuyuan_Han_Academic_CV.pdf",
-        "sha256": "0e165a9515c0d7222e589fadfbc48f404842db23c06a3de57bfa1b619c52d3d0",
-        "bytes": 59549
+        "sha256": "911e1756d3110eeff5466bb30566c05faadd90b49a00db5f10f3458be45ef236",
+        "bytes": 59620
       },
       "html": {
         "path": "Yuyuan_Han_Academic_CV.html",
-        "sha256": "283e260507a1f70533b3e9a3cbda4196bb772d6fce4f37b4618043f14c4f2563",
-        "bytes": 17243
+        "sha256": "3443649ac36a67b2e48e19ba64f11eb6bc83d97e67d086465f5ab066222320a8",
+        "bytes": 17317
       },
       "checks": {
         "page_count": 2,
-        "extracted_characters": 5862,
+        "extracted_characters": 5936,
         "embedded_fonts": [
           "/AAAAAA+NotoSans-Bold",
           "/AAAAAA+NotoSans-Italic",
@@ -390,7 +390,7 @@
             "source": "narrative.resume_summary",
             "top": 692.65,
             "bottom": 661.65,
-            "text": "Computational imaging and robust image-free sensing, connecting optical measurement design with reconstruction and direct inference under limited sampling and noise."
+            "text": "Computational imaging and robust image-free sensing: designing optical measurements and mapping them into space, with or without forming an image, for reliable inference under limited sampling and noise."
           },
           {
             "page": 1,
@@ -478,7 +478,7 @@
             "source": "projects.lift.bullets[0]",
             "top": 457.25,
             "bottom": 429.25,
-            "text": "Image-free single-pixel segmentation can outperform reconstruction-first inference under measurement noise with clean-trained models; introduced a content-adaptive 1D-to-2D lift and task-prioritized loss scheduling."
+            "text": "Showed that the mapping from single-pixel measurements to space shapes noise robustness: reconstruction-first leads on clean data, but direct inference overtakes it between 30 and 20 dB SNR (clean-trained models)."
           },
           {
             "page": 1,
@@ -486,7 +486,7 @@
             "source": "projects.lift.bullets[1]",
             "top": 429.25,
             "bottom": 401.25,
-            "text": "3.1–21.7 percentage-point foreground mIoU gains at 3.13% sampling and 20 dB Gaussian measurement noise across three simulated datasets; optical-bench proof of concept."
+            "text": "Content-adaptive lift with task-prioritized loss scheduling: 3.1–21.7 percentage-point foreground mIoU gains at 3.13% sampling and 20 dB SNR across three simulated datasets; optical-bench proof of concept."
           },
           {
             "page": 1,
@@ -811,17 +811,17 @@
       },
       "pdf": {
         "path": "Yuyuan_Han_Internship_Resume.pdf",
-        "sha256": "3d09ba95c618bfea25539f55387dec3d76a434ddd5c26dfc36c5e666aed00c10",
-        "bytes": 35813
+        "sha256": "d2622a47bf088ef24041063fb85d6edbe8fc809a8047f963f717bad162e565b0",
+        "bytes": 35861
       },
       "html": {
         "path": "Yuyuan_Han_Internship_Resume.html",
-        "sha256": "2424df979156a08f0ae3e03410b0d0f5b9c06862533ea5597d240f4da4ea776a",
-        "bytes": 11335
+        "sha256": "47f04a8fbabc53172f43a3d6161fbb8175004177cf581e2ea20e1a934d5898c0",
+        "bytes": 11350
       },
       "checks": {
         "page_count": 1,
-        "extracted_characters": 2746,
+        "extracted_characters": 2761,
         "embedded_fonts": [
           "/AAAAAA+NotoSans-Bold",
           "/AAAAAA+NotoSans-Regular"
@@ -969,7 +969,7 @@
             "source": "narrative.internship_summary",
             "top": 697.05,
             "bottom": 667.45,
-            "text": "PhD student working on computational imaging and robust image-free sensing, from optical measurement design and reconstruction to networks that infer directly from measurements."
+            "text": "PhD student working on computational imaging and robust image-free sensing: designing optical measurements and mapping them into space for direct inference."
           },
           {
             "page": 1,
@@ -1057,7 +1057,7 @@
             "source": "projects.lift.bullets[0]",
             "top": 475.35,
             "bottom": 448.75,
-            "text": "Image-free single-pixel segmentation can outperform reconstruction-first inference under measurement noise with clean-trained models; introduced a content-adaptive 1D-to-2D lift and task-prioritized loss scheduling."
+            "text": "Showed that the mapping from single-pixel measurements to space shapes noise robustness: reconstruction-first leads on clean data, but direct inference overtakes it between 30 and 20 dB SNR (clean-trained models)."
           },
           {
             "page": 1,
@@ -1065,7 +1065,7 @@
             "source": "projects.lift.bullets[1]",
             "top": 448.75,
             "bottom": 422.15,
-            "text": "3.1–21.7 percentage-point foreground mIoU gains at 3.13% sampling and 20 dB Gaussian measurement noise across three simulated datasets; optical-bench proof of concept."
+            "text": "Content-adaptive lift with task-prioritized loss scheduling: 3.1–21.7 percentage-point foreground mIoU gains at 3.13% sampling and 20 dB SNR across three simulated datasets; optical-bench proof of concept."
           },
           {
             "page": 1,

@@ -491,7 +491,7 @@ def research_questions(projects: list[dict[str, Any]]) -> str:
     """Native links remain useful without JavaScript; emphasis adds orientation."""
     topics = (
         ("design", "Measurement design", "How should light be measured?", ("shsi",), "Sparse Hadamard"),
-        ("representation", "Representation", "How do measurements become task features?", ("lift",), "The Lift Spectrum"),
+        ("representation", "Representation", "How should measurements be mapped into space?", ("lift",), "The Lift Spectrum"),
         ("inference", "Inference paths", "Which computation fits the task?", ("lift", "loop"), "Lift · LDGI"),
     )
     present = {str(project["id"]) for project in projects}

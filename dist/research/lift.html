@@ -7,12 +7,12 @@
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#121018" media="(prefers-color-scheme: dark)">
   <title>The Lift Spectrum · Yuyuan Han</title>
-  <meta name="description" content="Image-free sensing can be more robust to measurement noise than reconstructing an image first.">
+  <meta name="description" content="As detector noise grows, inferring directly from single-pixel measurements overtakes reconstructing an image first; the measurement-to-space mapping explains why.">
   <link rel="canonical" href="https://hanyuyuan6.github.io/research/lift.html">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://hanyuyuan6.github.io/research/lift.html">
   <meta property="og:title" content="The Lift Spectrum · Yuyuan Han">
-  <meta property="og:description" content="Image-free sensing can be more robust to measurement noise than reconstructing an image first.">
+  <meta property="og:description" content="As detector noise grows, inferring directly from single-pixel measurements overtakes reconstructing an image first; the measurement-to-space mapping explains why.">
   <meta property="og:image" content="https://hanyuyuan6.github.io/assets/research/lift.webp">
   <meta property="og:image:width" content="2150">
   <meta property="og:image:height" content="1222">
@@ -41,7 +41,7 @@
       <header class="study-header">
         <p class="study-kicker">Single-pixel segmentation · <cite>arXiv</cite> preprint · 2026</p>
         <h1>The Lift Spectrum</h1>
-        <p class="study-finding">Image-free sensing can be more robust to measurement noise than reconstructing an image first.</p>
+        <p class="study-finding">As detector noise grows, inferring directly from single-pixel measurements overtakes reconstructing an image first; the measurement-to-space mapping explains why.</p>
         <p class="paper-title">The Lift Spectrum: How Measurement-to-Space Mapping Shapes Noise Robustness in Single-Pixel Sensing</p>
         <p class="authors"><strong class="self-author">Yuyuan Han</strong>, Jingwei Li, Xiaoxia Zhang, Long Qiu, Chong Wang, Wenxuan Hao, Jiangyu Han, Xinyu Yao, Yuchen He, Hui Chen, Jianbin Liu, Huaibin Zheng</p>
         <div class="resource-links"><a href="https://arxiv.org/abs/2607.22077">Read the paper</a><a href="https://github.com/Hanyuyuan6/STSF-TPLS">Open the code</a></div>
@@ -82,7 +82,7 @@
 
       <section class="section study-contribution" id="contribution" aria-labelledby="contribution-heading">
         <div class="section-heading"><h2 id="contribution-heading">Contribution &amp; evidence</h2></div>
-        <ul class="contribution-list"><li>Robustness: direct inference overtakes the strongest tested reconstruction-first baselines as measurement noise increases, when all models are trained on clean data.</li><li>Representation: a content-adaptive 1D-to-2D lift turns the measurement sequence into spatial task features.</li><li>Training: task-prioritized loss scheduling (TPLS) shifts emphasis from auxiliary reconstruction to the sensing task.</li></ul>
+        <ul class="contribution-list"><li>Spectrum: the lift, which maps the 1D measurement sequence into 2D space, ranges from fixed reconstruction to a learned static projection to content-adaptive attention.</li><li>Reversal: with all models trained on clean data, reconstruction-first segmentation leads without noise, but direct inference overtakes it between 30 and 20 dB measurement SNR.</li><li>Mechanism: after normalization, the same detector noise fills a 20–70× larger fraction of the input range in the reconstruction pipeline than in the image-free network.</li></ul>
         <p class="evidence-context">Single-pixel segmentation · clean training, noisy testing</p>
 
         <details class="study-details pathway-explorer"><summary>Explore the two inference paths</summary>

@@ -15,16 +15,16 @@
   "narrative": {
     "hero": "An image is not always the most robust route to inference.",
     "field": "Computational imaging & robust image-free sensing",
-    "bio": "I study reliable sensing under limited sampling and measurement noise, connecting optical measurement design, image reconstruction and direct inference from single-pixel measurements. I now work on time-domain diffuse optical tomography for brain imaging, inferring 3D distributions of optical properties from photon time-of-flight measurements. My long-term aim is to help robots interpret the physical world from raw measurements and physical models.",
+    "bio": "I study how optical measurements become reliable spatial information under limited sampling and noise, from designing the measurements to mapping them into space, with or without forming an image. I now work on time-domain diffuse optical tomography for brain imaging, inferring 3D distributions of optical properties from photon time-of-flight measurements. My long-term aim is to help robots interpret the physical world from raw measurements and physical models.",
     "direction": "",
     "welcome": "I welcome research collaborations and internships that combine measurements and physical models to help machines learn and reason reliably, with applications in scientific discovery and embodied systems.",
     "personal": "Outside the lab: basketball, fitness and travel.",
-    "resume_summary": "Computational imaging and robust image-free sensing, connecting optical measurement design with reconstruction and direct inference under limited sampling and noise.",
+    "resume_summary": "Computational imaging and robust image-free sensing: designing optical measurements and mapping them into space, with or without forming an image, for reliable inference under limited sampling and noise.",
     "long_term": "",
-    "internship_summary": "PhD student working on computational imaging and robust image-free sensing, from optical measurement design and reconstruction to networks that infer directly from measurements.",
+    "internship_summary": "PhD student working on computational imaging and robust image-free sensing: designing optical measurements and mapping them into space for direct inference.",
     "current_summary": "Time-domain diffuse optical tomography for 3D brain imaging; acquisition-aware single-pixel sensing on an optical bench; exploratory question answering from measurements with a frozen vision–language model.",
     "meta_description": "Yuyuan Han studies reliable inference from optical measurements: computational imaging, image-free sensing and time-domain optical brain imaging.",
-    "short_bio": "An image is not always the most robust route to inference. I study reliable sensing under limited sampling and measurement noise, connecting optical measurement design, image reconstruction and direct inference from single-pixel measurements."
+    "short_bio": "An image is not always the most robust route to inference. I study how optical measurements become reliable spatial information under limited sampling and noise, from designing the measurements to mapping them into space, with or without forming an image."
   },
   "profiles": [
     {
@@ -94,10 +94,10 @@
       "id": "lift",
       "title": "The Lift Spectrum · Robust image-free sensing",
       "status": "Preprint",
-      "summary": "Image-free sensing can be more robust to measurement noise than reconstructing an image first.",
+      "summary": "As detector noise grows, inferring directly from single-pixel measurements overtakes reconstructing an image first; the measurement-to-space mapping explains why.",
       "bullets": [
-        "Image-free single-pixel segmentation can outperform reconstruction-first inference under measurement noise with clean-trained models; introduced a content-adaptive 1D-to-2D lift and task-prioritized loss scheduling.",
-        "3.1–21.7 percentage-point foreground mIoU gains at 3.13% sampling and 20 dB Gaussian measurement noise across three simulated datasets; optical-bench proof of concept."
+        "Showed that the mapping from single-pixel measurements to space shapes noise robustness: reconstruction-first leads on clean data, but direct inference overtakes it between 30 and 20 dB SNR (clean-trained models).",
+        "Content-adaptive lift with task-prioritized loss scheduling: 3.1–21.7 percentage-point foreground mIoU gains at 3.13% sampling and 20 dB SNR across three simulated datasets; optical-bench proof of concept."
       ],
       "role": "First author",
       "period": "2025–present",
@@ -106,14 +106,14 @@
       "result": "",
       "highlights": [
         "+3.1–21.7 pp foreground mIoU at 20 dB Gaussian noise, 3.13% sampling",
-        "Reconstruction-first still leads without measurement noise",
+        "Reconstruction is the wrong inference target but the right learning signal",
         "Proof of concept on a real single-pixel bench, no fine-tuning"
       ],
       "context": "Single-pixel segmentation · clean training, noisy testing",
       "detail_points": [
-        "Robustness: direct inference overtakes the strongest tested reconstruction-first baselines as measurement noise increases, when all models are trained on clean data.",
-        "Representation: a content-adaptive 1D-to-2D lift turns the measurement sequence into spatial task features.",
-        "Training: task-prioritized loss scheduling (TPLS) shifts emphasis from auxiliary reconstruction to the sensing task."
+        "Spectrum: the lift, which maps the 1D measurement sequence into 2D space, ranges from fixed reconstruction to a learned static projection to content-adaptive attention.",
+        "Reversal: with all models trained on clean data, reconstruction-first segmentation leads without noise, but direct inference overtakes it between 30 and 20 dB measurement SNR.",
+        "Mechanism: after normalization, the same detector noise fills a 20–70× larger fraction of the input range in the reconstruction pipeline than in the image-free network."
       ],
       "condition_comparison": {
         "source_url": "https://arxiv.org/html/2607.22077v3#S5.SS2",
@@ -538,8 +538,8 @@
   "platform_copy": {
     "github_bio": "An image is not always the most robust route to inference. Computational imaging · Image-free sensing · Optical tomography.",
     "linkedin_headline": "PhD student at Xi'an Jiaotong University | Computational imaging & robust image-free sensing",
-    "researchgate_bio": "An image is not always the most robust route to inference. I study reliable sensing under limited sampling and measurement noise, connecting optical measurement design, image reconstruction and direct inference from single-pixel measurements.\n\nI welcome research collaborations and internships that combine measurements and physical models to help machines learn and reason reliably, with applications in scientific discovery and embodied systems.",
-    "long_bio": "I am a PhD student at Xi'an Jiaotong University. An image is not always the most robust route to inference. I study reliable sensing under limited sampling and measurement noise, connecting optical measurement design, image reconstruction and direct inference from single-pixel measurements. I now work on time-domain diffuse optical tomography for brain imaging, inferring 3D distributions of optical properties from photon time-of-flight measurements. My long-term aim is to help robots interpret the physical world from raw measurements and physical models.",
+    "researchgate_bio": "An image is not always the most robust route to inference. I study how optical measurements become reliable spatial information under limited sampling and noise, from designing the measurements to mapping them into space, with or without forming an image.\n\nI welcome research collaborations and internships that combine measurements and physical models to help machines learn and reason reliably, with applications in scientific discovery and embodied systems.",
+    "long_bio": "I am a PhD student at Xi'an Jiaotong University. An image is not always the most robust route to inference. I study how optical measurements become reliable spatial information under limited sampling and noise, from designing the measurements to mapping them into space, with or without forming an image. I now work on time-domain diffuse optical tomography for brain imaging, inferring 3D distributions of optical properties from photon time-of-flight measurements. My long-term aim is to help robots interpret the physical world from raw measurements and physical models.",
     "keywords": [
       "Computational Imaging",
       "Single-Pixel Imaging",
@@ -547,10 +547,10 @@
       "Optical Tomography",
       "Inverse Problems"
     ],
-    "orcid_bio": "I am a PhD student at Xi'an Jiaotong University. An image is not always the most robust route to inference. I study reliable sensing under limited sampling and measurement noise, connecting optical measurement design, image reconstruction and direct inference from single-pixel measurements. I now work on time-domain diffuse optical tomography for brain imaging, inferring 3D distributions of optical properties from photon time-of-flight measurements. My long-term aim is to help robots interpret the physical world from raw measurements and physical models.\n\nI welcome research collaborations and internships that combine measurements and physical models to help machines learn and reason reliably, with applications in scientific discovery and embodied systems.",
-    "linkedin_about": "An image is not always the most robust route to inference.\n\nI am a PhD student at Xi'an Jiaotong University. I study reliable sensing under limited sampling and measurement noise, connecting optical measurement design, image reconstruction and direct inference from single-pixel measurements. In single-pixel segmentation, my work shows when inference directly from measurements is more robust than reconstructing images first, with all models trained on clean data.\n\nI now work on time-domain diffuse optical tomography for brain imaging, inferring 3D distributions of optical properties from photon time-of-flight measurements. My long-term aim is to help robots interpret the physical world from raw measurements and physical models.\n\nMy background includes electro-optic device modeling and optical-system integration. I develop open-source tools for research experiments and review for computational imaging and optics journals.\n\nI welcome research collaborations and internships that combine measurements and physical models to help machines learn and reason reliably, with applications in scientific discovery and embodied systems.",
-    "linkedin_about_zh": "先重建图像，未必是最稳健的推断路径。\n\n我是西安交通大学博士研究生。我研究如何在有限采样与测量噪声下实现可靠感知，将光学测量设计、图像重建与单像素测量的直接推断联系起来。在单像素分割中，我的工作揭示了直接推断何时比先重建图像更抗噪；比较中的模型均以无噪声数据训练。\n\n目前，我正开展面向脑部成像的时域漫射光学层析研究，从光子飞行时间测量中推断光学性质的三维分布。长期希望让机器人结合原始测量与物理模型，理解周围的物理世界。\n\n我也具备电光器件建模与光学系统集成经验，开发服务科研实验的开源工具，并担任计算成像与光学期刊审稿人。\n\n欢迎交流研究合作与科研实习机会，共同探索如何结合测量数据与物理模型，让机器更可靠地学习和推理，服务科学发现与具身智能。",
-    "linkedin_featured_lift": "When measurement noise favors image-free sensing: a content-adaptive 1D-to-2D lift and task-prioritized training. Clean-trained models; simulation and optical-bench evidence.",
+    "orcid_bio": "I am a PhD student at Xi'an Jiaotong University. An image is not always the most robust route to inference. I study how optical measurements become reliable spatial information under limited sampling and noise, from designing the measurements to mapping them into space, with or without forming an image. I now work on time-domain diffuse optical tomography for brain imaging, inferring 3D distributions of optical properties from photon time-of-flight measurements. My long-term aim is to help robots interpret the physical world from raw measurements and physical models.\n\nI welcome research collaborations and internships that combine measurements and physical models to help machines learn and reason reliably, with applications in scientific discovery and embodied systems.",
+    "linkedin_about": "An image is not always the most robust route to inference.\n\nI am a PhD student at Xi'an Jiaotong University. I study how optical measurements become reliable spatial information under limited sampling and noise, from designing the measurements to mapping them into space, with or without forming an image. In single-pixel segmentation, my work shows that this mapping shapes robustness to noise: reconstructing an image first is most accurate on clean measurements, but inferring directly from the measurements overtakes it as detector noise grows, with all models trained on clean data.\n\nI now work on time-domain diffuse optical tomography for brain imaging, inferring 3D distributions of optical properties from photon time-of-flight measurements. My long-term aim is to help robots interpret the physical world from raw measurements and physical models.\n\nMy background includes electro-optic device modeling and optical-system integration. I develop open-source tools for research experiments and review for computational imaging and optics journals.\n\nI welcome research collaborations and internships that combine measurements and physical models to help machines learn and reason reliably, with applications in scientific discovery and embodied systems.",
+    "linkedin_about_zh": "先重建图像，未必是最稳健的推断路径。\n\n我是西安交通大学博士研究生。我研究在有限采样和测量噪声下，怎样从光学测量中得到可靠的空间信息：既包括测量本身的设计，也包括把测量映射到空间的方式——先重建图像，或直接推断。在单像素分割中，我的工作表明，这种映射方式左右着推断的抗噪能力：无噪声时先重建图像最准确，但随着探测器噪声增大，直接从测量推断会反超；比较中的模型均以无噪声数据训练。\n\n目前，我正开展面向脑部成像的时域漫射光学层析研究，从光子飞行时间测量中推断光学性质的三维分布。长期希望让机器人结合原始测量与物理模型，理解周围的物理世界。\n\n我也具备电光器件建模与光学系统集成经验，开发服务科研实验的开源工具，并担任计算成像与光学期刊审稿人。\n\n欢迎交流研究合作与科研实习机会，共同探索如何结合测量数据与物理模型，让机器更可靠地学习和推理，服务科学发现与具身智能。",
+    "linkedin_featured_lift": "How single-pixel measurements are mapped into space shapes noise robustness: reconstruction leads on clean data, but direct inference overtakes it as detector noise grows. Simulation results, with an optical-bench proof of concept.",
     "linkedin_featured_site_title": "Academic homepage",
     "linkedin_featured_lift_title": "The Lift Spectrum (2026)",
     "linkedin_featured_lift_url": "https://arxiv.org/abs/2607.22077",
