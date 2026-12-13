@@ -1,7 +1,7 @@
 {
   "reviewed_on": "2026-12-13",
   "method": "Rebuilt all four PDFs after the narrative was aligned with arXiv v3 of the Lift preprint: the summary line of both English CVs and the two Lift bullets were rewritten, as were the Chinese summary, internship summary and Lift bullets, and line lengths were tuned so that every variant keeps its page count. All six pages (three of the English CVs, three of the Chinese variants kept outside this repository) were rendered with Poppler at 100 dpi and viewed in full, checking the wrapping of the new text, spacing, the one-line Chinese bullet and footer clearance; a second rebuild reproduced all four PDFs byte for byte.",
-  "source_fingerprint": "c38b6148394ac016d246128190166dc266bf5508361ed4a98c3c6889a79a37c6",
+  "source_fingerprint": "28a3942f47a711f74bd4391fb43411d35e2c771ef4c4f821430c4f213d80b035",
   "pdf_sha256": {
     "Yuyuan_Han_Academic_CV.pdf": "911e1756d3110eeff5466bb30566c05faadd90b49a00db5f10f3458be45ef236",
     "Yuyuan_Han_Internship_Resume.pdf": "d2622a47bf088ef24041063fb85d6edbe8fc809a8047f963f717bad162e565b0"
