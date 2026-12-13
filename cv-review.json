@@ -1,29 +1,29 @@
 {
-  "reviewed_on": "2026-11-08",
-  "method": "Rebuilt all four PDFs with profile.updated 2026-11-08 after the review count was removed (journals and years only). Poppler 100-dpi RGB comparisons with the previously reviewed public PDFs show changes confined to the service line (now ending \"(2025–2026)\") and the footer date (Oct 2026 to Nov 2026); every other pixel is identical. All six pages were viewed in full (three of the English CVs, three of the Chinese variants kept outside this repository), including the service lines, wrapping, spacing and footer clearance.",
-  "source_fingerprint": "9becc39fb323c504746f019bc5c948fbaca056645f5095cf9c4e7c06569efcb4",
+  "reviewed_on": "2026-12-13",
+  "method": "Rebuilt all four PDFs after the Lift preprint was updated to arXiv v3 (new title), the STSF-TPLS code line stopped mentioning pretrained weights, and profile.updated moved to 2026-12-13. Poppler 100-dpi RGB comparisons with the previously reviewed PDFs show changes confined to the two title lines of the preprint entry and the STSF-TPLS line on page 2 of both academic CVs, and to the footer date (Nov 2026 to Dec 2026) on every page; page counts are unchanged and no other line moved. All six pages were viewed in full (three of the English CVs, three of the Chinese variants kept outside this repository), including the new title wrapping, spacing and footer clearance.",
+  "source_fingerprint": "bed226fd05b4c8d44b2ebb40190487b20a2a53b69ce6a62827e9be22ce34f436",
   "pdf_sha256": {
-    "Yuyuan_Han_Academic_CV.pdf": "1cbc5d05a54f8ef97acb6eed19eacca07a33cd8667e0198b9448f9f594e1be29",
-    "Yuyuan_Han_Internship_Resume.pdf": "d35d64a186a2e224b16b1c33ac8c3dc944b7989a6052901506f076902f0551d8"
+    "Yuyuan_Han_Academic_CV.pdf": "0e165a9515c0d7222e589fadfbc48f404842db23c06a3de57bfa1b619c52d3d0",
+    "Yuyuan_Han_Internship_Resume.pdf": "3d09ba95c618bfea25539f55387dec3d76a434ddd5c26dfc36c5e666aed00c10"
   },
   "html_visual_qa": "Generated HTML source checked: localized homepage/PDF actions, sibling download targets, link-preview tags, mobile typography rules and print suppression. Browser rendering at desktop, tablet and phone widths is checked by check_layout.py in CI.",
-  "reviewed_at": "2026-11-08T21:43:31+01:00",
+  "reviewed_at": "2026-12-13T10:49:39+01:00",
   "timezone": "Europe/Rome",
   "reviewed_pages": [
     {
       "id": "academic-en-page-1",
-      "render_sha256": "8d34656bb0ab72421a8b7c14fdcbd85a447e4e4aa299192f4dbd2764e470f310",
-      "pdf_sha256": "1cbc5d05a54f8ef97acb6eed19eacca07a33cd8667e0198b9448f9f594e1be29"
+      "render_sha256": "f069db6d2b1ad0378448d8bdf1a4596831f0f9891dfe943eef4d05be550e6df4",
+      "pdf_sha256": "0e165a9515c0d7222e589fadfbc48f404842db23c06a3de57bfa1b619c52d3d0"
     },
     {
       "id": "academic-en-page-2",
-      "render_sha256": "082ca119229a8c75044c2cf62dee8447be1ac80d54ccb2896d0ea9e26b6e1dd0",
-      "pdf_sha256": "1cbc5d05a54f8ef97acb6eed19eacca07a33cd8667e0198b9448f9f594e1be29"
+      "render_sha256": "82b227ec87f17adaf22b21810a884ee61c89ce5413cd137b0c7c0fd27a015603",
+      "pdf_sha256": "0e165a9515c0d7222e589fadfbc48f404842db23c06a3de57bfa1b619c52d3d0"
     },
     {
       "id": "internship-en-page-1",
-      "render_sha256": "92061aac151cecb5af241da071368ccdace3169c8ab612d3308c603f17261b6e",
-      "pdf_sha256": "d35d64a186a2e224b16b1c33ac8c3dc944b7989a6052901506f076902f0551d8"
+      "render_sha256": "37d43035259d6e79a4d034403efc361e5624af6fec03154d570e1881948bc075",
+      "pdf_sha256": "3d09ba95c618bfea25539f55387dec3d76a434ddd5c26dfc36c5e666aed00c10"
     }
   ]
 }

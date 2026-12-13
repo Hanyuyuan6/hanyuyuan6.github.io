@@ -42,7 +42,7 @@
         <p class="study-kicker">Single-pixel segmentation · <cite>arXiv</cite> preprint · 2026</p>
         <h1>The Lift Spectrum</h1>
         <p class="study-finding">Image-free sensing can be more robust to measurement noise than reconstructing an image first.</p>
-        <p class="paper-title">The Lift Spectrum: How Measurement-to-Space Adaptivity Shapes Robustness in Image-Free Single-Pixel Sensing</p>
+        <p class="paper-title">The Lift Spectrum: How Measurement-to-Space Mapping Shapes Noise Robustness in Single-Pixel Sensing</p>
         <p class="authors"><strong class="self-author">Yuyuan Han</strong>, Jingwei Li, Xiaoxia Zhang, Long Qiu, Chong Wang, Wenxuan Hao, Jiangyu Han, Xinyu Yao, Yuchen He, Hui Chen, Jianbin Liu, Huaibin Zheng</p>
         <div class="resource-links"><a href="https://arxiv.org/abs/2607.22077">Read the paper</a><a href="https://github.com/Hanyuyuan6/STSF-TPLS">Open the code</a></div>
       </header>
@@ -74,9 +74,9 @@
           </div>
         </figure>
         <p id="selection-status" class="sr-only" role="status" aria-live="polite" aria-atomic="true">All three datasets · Clean and 20 dB · 6 reported comparisons.</p>
-        <div class="comparison-source"><p>Reported means · fixed axis: −25 to +25 points</p><a href="https://arxiv.org/html/2607.22077v2#S4.SS4">Source: § IV-D, Fig. 4</a></div>
+        <div class="comparison-source"><p>Reported means · fixed axis: −25 to +25 points</p><a href="https://arxiv.org/html/2607.22077v3#S5.SS2">Source: § V-B, Fig. 2</a></div>
         <details class="study-details comparison-conditions"><summary>Comparison conditions</summary>
-          <div class="study-detail-content"><p>Foreground mean intersection-over-union (mIoU) measures segmentation overlap with background excluded. The chart shows differences in percentage points. STSF is the image-free network; TPLS is task-prioritized loss scheduling.</p><p>All headline models were trained on clean data. Each scene has 128 × 128 pixels and 512 natural-order Hadamard measurements (3.13% sampling). The noisy condition uses 20 dB additive Gaussian measurement noise calibrated on the AC-coupled bucket signal.</p><p>The values are foreground mean intersection-over-union (mIoU) differences in percentage points, reported over three training seeds. Each condition uses its strongest tested reconstruction-first baseline. The clean values reverse the sign of the paper’s reported baseline lead so that every row follows the same subtraction.</p><p>This comparison uses the paper’s fixed acquisition and normalization. Noise-aware retraining can restore reconstruction-first performance near the training calibration; see Table III in the same section.</p></div>
+          <div class="study-detail-content"><p>Foreground mean intersection-over-union (mIoU) measures segmentation overlap with background excluded. The chart shows differences in percentage points. STSF is the image-free network; TPLS is task-prioritized loss scheduling.</p><p>All headline models were trained on clean data. Each scene has 128 × 128 pixels and 512 natural-order Hadamard measurements (3.13% sampling). The noisy condition adds zero-mean white Gaussian noise to every reading at a measurement SNR of 20 dB, referenced to the scene’s noiseless AC coefficients.</p><p>The values are foreground mean intersection-over-union (mIoU) differences in percentage points, reported over three training seeds. Each condition uses its strongest tested reconstruction-first baseline. The clean values reverse the sign of the paper’s reported baseline lead so that every row follows the same subtraction.</p><p>This comparison uses the paper’s fixed acquisition and normalization. Noise-aware retraining can restore reconstruction-first performance near the training calibration; see Section V-C and Supplementary Table S5.</p></div>
         </details>
       </section>
 

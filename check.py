@@ -489,7 +489,7 @@ def validate(root):
         actual_rows = [(name, key, float(value)) for name, body in groups for key, value in re.findall(r'data-condition="([^"]+)" data-value="([^"]+)"', body)]
         expected_rows = [(row['name'], key, float(row[key])) for row in comparison['rows'] for key in ('clean', 'noisy')]
         require(actual_rows == expected_rows and len(actual_rows) == 6, 'Lift renders all six signed, source-recorded comparisons')
-        require(comparison['source_url'] in detail and all(escape(condition, quote=True) in detail for condition in comparison['conditions']), 'Lift evidence retains its source and all comparison conditions')
+        require(comparison['source_url'] in detail and f">Source: {escape(comparison['source_label'], quote=True)}</a>" in detail and all(escape(condition, quote=True) in detail for condition in comparison['conditions']), 'Lift evidence retains its source and all comparison conditions')
         require('Synthetic teaching illustration.' in detail and 'does not run the models or generate predictions' in detail, 'Teaching waveform is explicitly distinguished from experimental results')
         require('All six reported comparisons are shown. Filtering requires JavaScript.' in detail, 'Evidence remains readable without JavaScript')
         require(all(escape(point, quote=True) in detail for point in lift['detail_points']), 'Lift detail page retains all recorded contributions')

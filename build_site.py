@@ -785,6 +785,8 @@ def write_lift_page(
     rows = comparison.get("rows")
     if not isinstance(rows, list) or any(not isinstance(row, dict) for row in rows):
         raise ValueError("The Lift condition comparison rows must be a list of objects")
+    if not str(comparison.get("source_label", "")).strip():
+        raise ValueError("The Lift condition comparison needs source_label, the section and figure that source_url points to")
     conditions = comparison.get("conditions", [])
     if not isinstance(conditions, list) or not conditions or any(not isinstance(item, str) for item in conditions):
         raise ValueError("The Lift condition comparison requires its reviewed comparison conditions")
@@ -815,6 +817,7 @@ def write_lift_page(
             for row in rows
         ),
         "EVIDENCE_SOURCE": e(url(comparison.get("source_url", ""))),
+        "EVIDENCE_SOURCE_LABEL": e(comparison["source_label"]),
         "COMPARISON_CONDITIONS": "".join(f'<p>{e(item)}</p>' for item in conditions),
         "SYNTHETIC_WAVE": synthetic_wave_path(),
         "LIFT_SCRIPT_VERSION": hashlib.sha256(script.encode("utf-8")).hexdigest()[:10],

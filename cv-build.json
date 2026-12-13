@@ -1,11 +1,11 @@
 {
   "schema_version": 2,
-  "built_at": "2026-11-16T15:16:19.840184+00:00",
-  "source_fingerprint": "9becc39fb323c504746f019bc5c948fbaca056645f5095cf9c4e7c06569efcb4",
+  "built_at": "2026-12-13T09:53:39.353539+00:00",
+  "source_fingerprint": "bed226fd05b4c8d44b2ebb40190487b20a2a53b69ce6a62827e9be22ce34f436",
   "inputs": {
     "profile": {
       "path": "profile.json",
-      "sha256": "36cd9b28830e5440cfc6584dae954af732db2642cf813b877952e52927c032a3"
+      "sha256": "523fc495c46dfb7902edb8bd1d44098f3af186d013b179c457c713d2d030ef7a"
     },
     "template": {
       "path": "build_cv.py",
@@ -13,7 +13,7 @@
     },
     "variants": {
       "path": "cv-variants.json",
-      "sha256": "33cdfb337fc341f3b2549793e8908b37d2e5e395617921a32609aadea032b058"
+      "sha256": "bd76fc08b42eccfb3cbcde6157871e0fe9ab8f200c83bf24f9168a7717b7a67b"
     },
     "theme": {
       "path": "theme.json",
@@ -59,10 +59,10 @@
       "destination": "public",
       "metadata": {
         "Author": "Yuyuan Han",
-        "CreationDate": "D:20261108000000+00'00'",
+        "CreationDate": "D:20261213000000+00'00'",
         "Creator": "Yuyuan Han",
         "Keywords": "Computational Imaging, Single-Pixel Imaging, Image-Free Sensing, Optical Tomography, Inverse Problems",
-        "ModDate": "D:20261108000000+00'00'",
+        "ModDate": "D:20261213000000+00'00'",
         "Producer": "",
         "Subject": "Computational imaging & robust image-free sensing",
         "Title": "Yuyuan Han | Academic CV",
@@ -70,17 +70,17 @@
       },
       "pdf": {
         "path": "Yuyuan_Han_Academic_CV.pdf",
-        "sha256": "1cbc5d05a54f8ef97acb6eed19eacca07a33cd8667e0198b9448f9f594e1be29",
-        "bytes": 59576
+        "sha256": "0e165a9515c0d7222e589fadfbc48f404842db23c06a3de57bfa1b619c52d3d0",
+        "bytes": 59549
       },
       "html": {
         "path": "Yuyuan_Han_Academic_CV.html",
-        "sha256": "eaaa232fd72df919f1b8a8b8782a4715d06b180f23ca341f27943b1897acd685",
-        "bytes": 17280
+        "sha256": "283e260507a1f70533b3e9a3cbda4196bb772d6fce4f37b4618043f14c4f2563",
+        "bytes": 17243
       },
       "checks": {
         "page_count": 2,
-        "extracted_characters": 5896,
+        "extracted_characters": 5862,
         "embedded_fonts": [
           "/AAAAAA+NotoSans-Bold",
           "/AAAAAA+NotoSans-Italic",
@@ -321,7 +321,7 @@
             {
               "page": 2,
               "source": "publications.lift",
-              "label": "The Lift Spectrum: How Measurement-to-Space Adaptivity Shapes Robustness in Image-Free Single-Pixel Sensing",
+              "label": "The Lift Spectrum: How Measurement-to-Space Mapping Shapes Noise Robustness in Single-Pixel Sensing",
               "uri": "https://arxiv.org/abs/2607.22077",
               "annotation_count": 2
             },
@@ -670,7 +670,7 @@
             "source": "publications.lift",
             "top": 341.79,
             "bottom": 296.69,
-            "text": "Yuyuan Han, Jingwei Li, Xiaoxia Zhang, Long Qiu, Chong Wang, Wenxuan Hao, Jiangyu Han, Xinyu Yao, Yuchen He, Hui Chen, Jianbin Liu, Huaibin Zheng. The Lift Spectrum: How Measurement-to-Space Adaptivity Shapes Robustness in Image-Free Single-Pixel Sensing. arXiv (2026). doi:10.48550/arXiv.2607.22077"
+            "text": "Yuyuan Han, Jingwei Li, Xiaoxia Zhang, Long Qiu, Chong Wang, Wenxuan Hao, Jiangyu Han, Xinyu Yao, Yuchen He, Hui Chen, Jianbin Liu, Huaibin Zheng. The Lift Spectrum: How Measurement-to-Space Mapping Shapes Noise Robustness in Single-Pixel Sensing. arXiv (2026). doi:10.48550/arXiv.2607.22077"
           },
           {
             "page": 2,
@@ -686,7 +686,7 @@
             "source": "software[0]",
             "top": 262.69,
             "bottom": 232.69,
-            "text": "STSF-TPLS · Image-free segmentation from single-pixel measurements with a content-adaptive lift and task-prioritized loss scheduling; code and pretrained weights (PyTorch)."
+            "text": "STSF-TPLS · Image-free segmentation from single-pixel measurements with a content-adaptive lift and task-prioritized loss scheduling (PyTorch)."
           },
           {
             "page": 2,
@@ -800,10 +800,10 @@
       "destination": "public",
       "metadata": {
         "Author": "Yuyuan Han",
-        "CreationDate": "D:20261108000000+00'00'",
+        "CreationDate": "D:20261213000000+00'00'",
         "Creator": "Yuyuan Han",
         "Keywords": "Computational Imaging, Single-Pixel Imaging, Image-Free Sensing, Optical Tomography, Inverse Problems",
-        "ModDate": "D:20261108000000+00'00'",
+        "ModDate": "D:20261213000000+00'00'",
         "Producer": "",
         "Subject": "Computational imaging & robust image-free sensing",
         "Title": "Yuyuan Han | Research Internship Résumé",
@@ -811,17 +811,17 @@
       },
       "pdf": {
         "path": "Yuyuan_Han_Internship_Resume.pdf",
-        "sha256": "d35d64a186a2e224b16b1c33ac8c3dc944b7989a6052901506f076902f0551d8",
+        "sha256": "3d09ba95c618bfea25539f55387dec3d76a434ddd5c26dfc36c5e666aed00c10",
         "bytes": 35813
       },
       "html": {
         "path": "Yuyuan_Han_Internship_Resume.html",
-        "sha256": "f140e9c878079fa782c34cfd94b9445e863768d0d2bacd2a75799e48c4691a19",
+        "sha256": "2424df979156a08f0ae3e03410b0d0f5b9c06862533ea5597d240f4da4ea776a",
         "bytes": 11335
       },
       "checks": {
         "page_count": 1,
-        "extracted_characters": 2743,
+        "extracted_characters": 2746,
         "embedded_fonts": [
           "/AAAAAA+NotoSans-Bold",
           "/AAAAAA+NotoSans-Regular"

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated": "2026-11-08",
+  "updated": "2026-12-13",
   "publication_verification_date": "2026-10-11",
   "person": {
     "name": "Yuyuan Han",
@@ -116,7 +116,8 @@
         "Training: task-prioritized loss scheduling (TPLS) shifts emphasis from auxiliary reconstruction to the sensing task."
       ],
       "condition_comparison": {
-        "source_url": "https://arxiv.org/html/2607.22077v2#S4.SS4",
+        "source_url": "https://arxiv.org/html/2607.22077v3#S5.SS2",
+        "source_label": "§ V-B, Fig. 2",
         "rows": [
           {
             "name": "Carvana",
@@ -135,9 +136,9 @@
           }
         ],
         "conditions": [
-          "All headline models were trained on clean data. Each scene has 128 × 128 pixels and 512 natural-order Hadamard measurements (3.13% sampling). The noisy condition uses 20 dB additive Gaussian measurement noise calibrated on the AC-coupled bucket signal.",
+          "All headline models were trained on clean data. Each scene has 128 × 128 pixels and 512 natural-order Hadamard measurements (3.13% sampling). The noisy condition adds zero-mean white Gaussian noise to every reading at a measurement SNR of 20 dB, referenced to the scene’s noiseless AC coefficients.",
           "The values are foreground mean intersection-over-union (mIoU) differences in percentage points, reported over three training seeds. Each condition uses its strongest tested reconstruction-first baseline. The clean values reverse the sign of the paper’s reported baseline lead so that every row follows the same subtraction.",
-          "This comparison uses the paper’s fixed acquisition and normalization. Noise-aware retraining can restore reconstruction-first performance near the training calibration; see Table III in the same section."
+          "This comparison uses the paper’s fixed acquisition and normalization. Noise-aware retraining can restore reconstruction-first performance near the training calibration; see Section V-C and Supplementary Table S5."
         ]
       }
     },
@@ -424,7 +425,7 @@
     },
     {
       "id": "lift",
-      "title": "The Lift Spectrum: How Measurement-to-Space Adaptivity Shapes Robustness in Image-Free Single-Pixel Sensing",
+      "title": "The Lift Spectrum: How Measurement-to-Space Mapping Shapes Noise Robustness in Single-Pixel Sensing",
       "authors": [
         "Yuyuan Han",
         "Jingwei Li",
@@ -449,9 +450,9 @@
       "status": "Preprint",
       "code_url": "https://github.com/Hanyuyuan6/STSF-TPLS",
       "verification_source": "https://arxiv.org/abs/2607.22077",
-      "verified_on": "2026-10-11",
+      "verified_on": "2026-12-13",
       "arxiv_id": "2607.22077",
-      "arxiv_version": "v2",
+      "arxiv_version": "v3",
       "additional_verification_sources": [
         "https://api.openalex.org/works/W7171412126",
         "https://api.github.com/repos/Hanyuyuan6/STSF-TPLS"
@@ -462,7 +463,7 @@
     {
       "name": "STSF-TPLS",
       "url": "https://github.com/Hanyuyuan6/STSF-TPLS",
-      "description": "Image-free segmentation from single-pixel measurements with a content-adaptive lift and task-prioritized loss scheduling; code and pretrained weights (PyTorch)."
+      "description": "Image-free segmentation from single-pixel measurements with a content-adaptive lift and task-prioritized loss scheduling (PyTorch)."
     },
     {
       "name": "Comparison-of-SPI-DLs",
@@ -552,7 +553,7 @@
     "linkedin_featured_lift": "When measurement noise favors image-free sensing: a content-adaptive 1D-to-2D lift and task-prioritized training. Clean-trained models; simulation and optical-bench evidence.",
     "linkedin_featured_site_title": "Academic homepage",
     "linkedin_featured_lift_title": "The Lift Spectrum (2026)",
-    "linkedin_featured_lift_url": "https://arxiv.org/abs/2607.22077v2",
+    "linkedin_featured_lift_url": "https://arxiv.org/abs/2607.22077",
     "linkedin_featured_resume_title": "Internship résumé (PDF)",
     "linkedin_featured_resume_url": "https://hanyuyuan6.github.io/cv/Yuyuan_Han_Internship_Resume.pdf",
     "linkedin_featured_site": "Research, publications and CV in computational imaging and robust image-free sensing.",
@@ -615,7 +616,7 @@
     },
     {
       "date": "2026-07",
-      "text": "Preprint released with code: The Lift Spectrum, on how measurement-to-space adaptivity shapes robustness in image-free single-pixel sensing.",
+      "text": "Preprint released with code: The Lift Spectrum, on how measurement-to-space mapping shapes noise robustness in single-pixel sensing.",
       "link_text": "The Lift Spectrum",
       "url": "https://arxiv.org/abs/2607.22077"
     },
