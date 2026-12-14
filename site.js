@@ -11,7 +11,8 @@
     pixel.referrerPolicy = 'no-referrer';
     pixel.src = `${site}/count?p=%2F`;
 
-    fetch(`${site}/counter/%2F.json`, {referrerPolicy: 'no-referrer'})
+    // Keep the start date fixed at the first day of homepage tracking.
+    fetch(`${site}/counter/%2F.json?start=2026-12-14`, {referrerPolicy: 'no-referrer'})
       .then(response => response.ok ? response.json() : null)
       .then(data => {
         const count = data?.count;
