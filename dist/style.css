@@ -187,6 +187,10 @@ h2 { font-size: 20px; line-height: 1.4; font-weight: 600; letter-spacing: -.2px;
 .academic-profiles ul { display: flex; flex-wrap: wrap; gap: 7px 20px; margin-top: 11px; padding: 0; list-style: none; font-size: 13px; }
 .academic-profiles a { display: inline-block; padding: 3px 0; }
 .site-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 20px; border-top: 1px solid var(--line); padding: 17px 0 30px; margin-top: 13px; color: var(--muted); font-size: 11px; }
+.footer-meta { display: flex; flex-wrap: wrap; align-items: baseline; row-gap: 4px; }
+.homepage-visits { white-space: nowrap; }
+.homepage-visits::before { content: "·"; margin: 0 .55em; }
+.homepage-visits strong { margin-left: .15em; color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
 .figure-credits { max-width: 36rem; font-size: 11px; line-height: 1.55; }
 .figure-credits summary { cursor: pointer; text-decoration: underline; text-underline-offset: .2em; }
 .figure-credits p { margin-top: 9px; }
@@ -312,6 +316,8 @@ tbody:first-of-type .dataset-heading th { border-top: 0; padding-top: 7px; }
 }
 @media (max-width: 650px) {
   .intro { grid-template-columns: minmax(0,1fr) 88px; column-gap: 18px; padding-bottom: 29px; }
+  .footer-meta { flex-basis: 100%; justify-content: space-between; column-gap: 12px; }
+  .homepage-visits::before { content: none; }
   .portrait { grid-row: 1; }
   .intro-copy { grid-column: 1 / -1; }
   h1 { font-size: 28px; line-height: 1.28; }

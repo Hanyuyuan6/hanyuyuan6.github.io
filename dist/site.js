@@ -2,6 +2,26 @@
 (() => {
   'use strict';
 
+  const visits = document.querySelector('[data-goatcounter]');
+  if (visits && location.origin === 'https://hanyuyuan6.github.io' &&
+      ['/', '/index.html'].includes(location.pathname)) {
+    const site = visits.dataset.goatcounter;
+    // Both homepage URLs share one counter. Send only the root path.
+    const pixel = new Image();
+    pixel.referrerPolicy = 'no-referrer';
+    pixel.src = `${site}/count?p=%2F`;
+
+    fetch(`${site}/counter/%2F.json`, {referrerPolicy: 'no-referrer'})
+      .then(response => response.ok ? response.json() : null)
+      .then(data => {
+        const count = data?.count;
+        if (typeof count !== 'string' || !/^\d+([,.\s]\d{3})*$/.test(count)) return;
+        visits.querySelector('strong').textContent = count.replace(/[.\s]/g, ',');
+        visits.hidden = false;
+      })
+      .catch(() => { /* Keep the counter hidden when statistics are unavailable. */ });
+  }
+
   const questions = [...document.querySelectorAll('[data-research-question]')];
   const studies = [...document.querySelectorAll('.research-entry')];
 
