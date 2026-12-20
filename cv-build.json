@@ -1,11 +1,11 @@
 {
   "schema_version": 2,
-  "built_at": "2026-12-13T22:29:50.916415+00:00",
-  "source_fingerprint": "28a3942f47a711f74bd4391fb43411d35e2c771ef4c4f821430c4f213d80b035",
+  "built_at": "2026-12-20T10:59:15.659510+00:00",
+  "source_fingerprint": "d2c9090484720e8345a297030321ee40d4732585c3f08082ea4a94a6ef6b20f0",
   "inputs": {
     "profile": {
       "path": "profile.json",
-      "sha256": "84599bbbca58b135ce4c837626acf5d025c3f6232a0a9cec0f31598f18feff90"
+      "sha256": "c853328d7e035964a36083bfe7e7c9e8bac9c50a2f8ece6893588cd037159170"
     },
     "template": {
       "path": "build_cv.py",
@@ -75,7 +75,7 @@
       },
       "html": {
         "path": "Yuyuan_Han_Academic_CV.html",
-        "sha256": "7a74569719f873811e56d0acb6e34c132dcf3173ef69fd8966b591b01e3da2ac",
+        "sha256": "a68b27db8ec4664793d409aff792212f8e7fdeb431b37945749b4f18a9ac185e",
         "bytes": 17317
       },
       "checks": {
@@ -816,7 +816,7 @@
       },
       "html": {
         "path": "Yuyuan_Han_Internship_Resume.html",
-        "sha256": "419c44654f05780eb941d1538df963c2feaf59beee4e5842f2a6c44164da06bb",
+        "sha256": "3ae4c6135800a626ad45c70dffb7253ff9152cd7faefb071975604fa8906a54b",
         "bytes": 11350
       },
       "checks": {
