@@ -1,23 +1,23 @@
 {
   "schema_version": 2,
-  "built_at": "2026-12-20T10:59:15.659510+00:00",
-  "source_fingerprint": "d2c9090484720e8345a297030321ee40d4732585c3f08082ea4a94a6ef6b20f0",
+  "built_at": "2026-12-29T22:01:16.229658+00:00",
+  "source_fingerprint": "98398176a33332339eba9aeab8b5d574a6587ccb11863752d1c339615747ef03",
   "inputs": {
     "profile": {
       "path": "profile.json",
-      "sha256": "c853328d7e035964a36083bfe7e7c9e8bac9c50a2f8ece6893588cd037159170"
+      "sha256": "8e3a7c2b79e01dfa32e5543303ff4037e49ff4a5ea916a54bfdc2024b0ba6df5"
     },
     "template": {
       "path": "build_cv.py",
-      "sha256": "68cd06f87db1de2a2c831db58e7a34738201791ab1728d66f31865d16569a50f"
+      "sha256": "4a9caf31b249fd9127f043e171aa3f2d0f86d0579355b5447a2155f7a35aa000"
     },
     "variants": {
       "path": "cv-variants.json",
-      "sha256": "40f1d73fd34f661683b8289f779412b036b0ba7b62614033ca055e388373f3e1"
+      "sha256": "4f7087351edd5d5a30805e5e56647376ad79e0bf4380b67951b7c7b8144de950"
     },
     "theme": {
       "path": "theme.json",
-      "sha256": "1be8b82d80e91f0fabf7cbf33396defc028f2aae4708c711bedd62d5e02c51fd"
+      "sha256": "0291ae28a7c0f0d4f43eed5e3860ed761e47cfa64eb432d4b9c53472514f6d17"
     }
   },
   "fonts": {
@@ -43,13 +43,13 @@
       "filename": "STHeiti Light.ttc",
       "source": "system font",
       "subfont_index": 1,
-      "sha256": "a57b0316cc0544f682b8fb9855e14ade79ae77340ef6a01ba9210e25b4c5a5b7"
+      "sha256": "c2ce69631a8100d77e8174da0f719ceff8c6196b9b2abba35e8feb4114138cc5"
     },
     "CVChineseBold": {
       "filename": "STHeiti Medium.ttc",
       "source": "system font",
       "subfont_index": 1,
-      "sha256": "f8fa4a63e2cf500e98e64d4c73260daaba049306cf85dec9e3729bc285b7d645"
+      "sha256": "2d37f927fb4c24a2ba4d318b903a607f6b7ad4e5f365c26aba6aaccb84038beb"
     }
   },
   "outputs": [
@@ -70,37 +70,30 @@
       },
       "pdf": {
         "path": "Yuyuan_Han_Academic_CV.pdf",
-        "sha256": "911e1756d3110eeff5466bb30566c05faadd90b49a00db5f10f3458be45ef236",
-        "bytes": 59620
+        "sha256": "5368ba17c8edb9e83b2e3f9e40ec03a6dfde5ddd07b4f3b245062e1d86c441d4",
+        "bytes": 58647
       },
       "html": {
         "path": "Yuyuan_Han_Academic_CV.html",
-        "sha256": "a68b27db8ec4664793d409aff792212f8e7fdeb431b37945749b4f18a9ac185e",
-        "bytes": 17317
+        "sha256": "5febb85a6b418e615565570ee8f871e7096fa13d4461af248309f33dbc4eb777",
+        "bytes": 16763
       },
       "checks": {
         "page_count": 2,
-        "extracted_characters": 5936,
+        "extracted_characters": 5792,
         "embedded_fonts": [
           "/AAAAAA+NotoSans-Bold",
           "/AAAAAA+NotoSans-Italic",
           "/AAAAAA+NotoSans-Regular"
         ],
-        "link_annotation_count": 47,
+        "link_annotation_count": 44,
         "hyperlink_coverage": {
-          "verified_link_labels": 40,
+          "verified_link_labels": 37,
           "publication_title_links": 9,
           "project_paper_links": 3,
           "project_code_links": 3,
           "visible_labels_match_annotations": true,
           "links": [
-            {
-              "page": 1,
-              "source": "projects.lift",
-              "label": "The Lift Spectrum · Robust image-free sensing",
-              "uri": "https://arxiv.org/abs/2607.22077",
-              "annotation_count": 1
-            },
             {
               "page": 1,
               "source": "projects.lift.role",
@@ -117,13 +110,6 @@
             },
             {
               "page": 1,
-              "source": "projects.shsi",
-              "label": "Sparse Hadamard single-pixel imaging",
-              "uri": "https://doi.org/10.1364/OE.576533",
-              "annotation_count": 1
-            },
-            {
-              "page": 1,
               "source": "projects.shsi.role",
               "label": "Paper",
               "uri": "https://doi.org/10.1364/OE.576533",
@@ -134,13 +120,6 @@
               "source": "projects.shsi.role",
               "label": "Code",
               "uri": "https://github.com/Hanyuyuan6/SHSI",
-              "annotation_count": 1
-            },
-            {
-              "page": 1,
-              "source": "projects.loop",
-              "label": "LDGI · Ghost imaging for optical phased-array line patterns",
-              "uri": "https://doi.org/10.1016/j.optcom.2025.131589",
               "annotation_count": 1
             },
             {
@@ -382,7 +361,7 @@
       },
       "layout": {
         "page_count": 2,
-        "lowest_content_y": 51.69,
+        "lowest_content_y": 64.69,
         "positions": [
           {
             "page": 1,
@@ -390,7 +369,7 @@
             "source": "narrative.resume_summary",
             "top": 692.65,
             "bottom": 661.65,
-            "text": "Computational imaging and robust image-free sensing: designing optical measurements and mapping them into space, with or without forming an image, for reliable inference under limited sampling and noise."
+            "text": "I use physics to account for the instrument, and learning to read the scene: shown in single-pixel sensing through scattering and noise, now extending to 3D brain imaging."
           },
           {
             "page": 1,
@@ -533,47 +512,47 @@
             "kind": "bullet",
             "source": "projects.loop.bullets[0]",
             "top": 297.05,
-            "bottom": 256.05,
-            "text": "Loop differential ghost imaging reduces spatial noise asymmetry for 1D optical phased-array line modulation; validated with a noise-symmetry metric, numerical simulations and spatial-light-modulator-generated line patterns."
+            "bottom": 269.05,
+            "text": "Loop differential ghost imaging reduces spatial noise asymmetry for 1D optical phased-array line modulation; validated in simulation and with line patterns from a spatial light modulator."
           },
           {
             "page": 1,
             "kind": "section",
             "source": "",
-            "top": 248.05,
-            "bottom": 214.05,
+            "top": 261.05,
+            "bottom": 227.05,
             "text": "Current Research"
           },
           {
             "page": 1,
             "kind": "body",
             "source": "narrative.current_summary",
-            "top": 214.05,
-            "bottom": 181.05,
-            "text": "Time-domain diffuse optical tomography for 3D brain imaging; acquisition-aware single-pixel sensing on an optical bench; exploratory question answering from measurements with a frozen vision–language model."
+            "top": 227.05,
+            "bottom": 194.05,
+            "text": "3D brain imaging with time-domain diffuse optical tomography; single-pixel sensing that adapts to its own noise, tested on an optical bench."
           },
           {
             "page": 1,
             "kind": "section",
             "source": "",
-            "top": 181.05,
-            "bottom": 147.05,
+            "top": 194.05,
+            "bottom": 160.05,
             "text": "Award & Service"
           },
           {
             "page": 1,
             "kind": "body",
             "source": "awards[0]",
-            "top": 147.05,
-            "bottom": 132.05,
+            "top": 160.05,
+            "bottom": 145.05,
             "text": "2024 · Second Prize, National Post-Graduate Mathematical Contest in Modeling · Code"
           },
           {
             "page": 1,
             "kind": "body",
             "source": "service[0]",
-            "top": 132.05,
-            "bottom": 104.05,
+            "top": 145.05,
+            "bottom": 117.05,
             "text": "Reviewer · IEEE Transactions on Image Processing, IEEE Transactions on Computational Imaging, Optics Express, Optics Letters (2025–2026)"
           },
           {
@@ -725,31 +704,31 @@
             "kind": "body",
             "source": "software[5]",
             "top": 151.69,
-            "bottom": 121.69,
-            "text": "remote-gpu-trainer · Open-source agent skill for Claude Code and Codex that runs, verifies and delivers GPU experiments."
+            "bottom": 134.69,
+            "text": "remote-gpu-trainer · Open-source agent skill for Claude Code and Codex that runs and verifies GPU experiments."
           },
           {
             "page": 2,
             "kind": "section",
             "source": "",
-            "top": 121.69,
-            "bottom": 87.69,
+            "top": 134.69,
+            "bottom": 100.69,
             "text": "Additional Experience"
           },
           {
             "page": 2,
             "kind": "body",
             "source": "research_background.electro_optic",
-            "top": 87.69,
-            "bottom": 69.69,
+            "top": 100.69,
+            "bottom": 82.69,
             "text": "Photonic device modeling · Geometry optimization of electro-optic phased arrays for beam steering."
           },
           {
             "page": 2,
             "kind": "body",
             "source": "research_background.optical_systems",
-            "top": 69.69,
-            "bottom": 51.69,
+            "top": 82.69,
+            "bottom": 64.69,
             "text": "Optical system integration · Mechanical design, optical alignment and underwater field tests."
           }
         ]
@@ -811,36 +790,29 @@
       },
       "pdf": {
         "path": "Yuyuan_Han_Internship_Resume.pdf",
-        "sha256": "d2622a47bf088ef24041063fb85d6edbe8fc809a8047f963f717bad162e565b0",
-        "bytes": 35861
+        "sha256": "fdf487fc8919de377f2eda16e2466b4f7333c2a52ea7cadabd3527170741dd82",
+        "bytes": 35037
       },
       "html": {
         "path": "Yuyuan_Han_Internship_Resume.html",
-        "sha256": "3ae4c6135800a626ad45c70dffb7253ff9152cd7faefb071975604fa8906a54b",
-        "bytes": 11350
+        "sha256": "beb07d369bc0fa0318eeed6d6352bee86146f1a2dca7f05e8ab1d1ffc95a3992",
+        "bytes": 10878
       },
       "checks": {
         "page_count": 1,
-        "extracted_characters": 2761,
+        "extracted_characters": 2699,
         "embedded_fonts": [
           "/AAAAAA+NotoSans-Bold",
           "/AAAAAA+NotoSans-Regular"
         ],
-        "link_annotation_count": 17,
+        "link_annotation_count": 14,
         "hyperlink_coverage": {
-          "verified_link_labels": 17,
+          "verified_link_labels": 14,
           "publication_title_links": 0,
           "project_paper_links": 3,
           "project_code_links": 3,
           "visible_labels_match_annotations": true,
           "links": [
-            {
-              "page": 1,
-              "source": "projects.lift",
-              "label": "The Lift Spectrum · Robust image-free sensing",
-              "uri": "https://arxiv.org/abs/2607.22077",
-              "annotation_count": 1
-            },
             {
               "page": 1,
               "source": "projects.lift.role",
@@ -857,13 +829,6 @@
             },
             {
               "page": 1,
-              "source": "projects.shsi",
-              "label": "Sparse Hadamard single-pixel imaging",
-              "uri": "https://doi.org/10.1364/OE.576533",
-              "annotation_count": 1
-            },
-            {
-              "page": 1,
               "source": "projects.shsi.role",
               "label": "Paper",
               "uri": "https://doi.org/10.1364/OE.576533",
@@ -874,13 +839,6 @@
               "source": "projects.shsi.role",
               "label": "Code",
               "uri": "https://github.com/Hanyuyuan6/SHSI",
-              "annotation_count": 1
-            },
-            {
-              "page": 1,
-              "source": "projects.loop",
-              "label": "LDGI · Ghost imaging for optical phased-array line patterns",
-              "uri": "https://doi.org/10.1016/j.optcom.2025.131589",
               "annotation_count": 1
             },
             {
@@ -961,7 +919,7 @@
       },
       "layout": {
         "page_count": 1,
-        "lowest_content_y": 66.55,
+        "lowest_content_y": 103.45,
         "positions": [
           {
             "page": 1,
@@ -969,7 +927,7 @@
             "source": "narrative.internship_summary",
             "top": 697.05,
             "bottom": 667.45,
-            "text": "PhD student working on computational imaging and robust image-free sensing: designing optical measurements and mapping them into space for direct inference."
+            "text": "PhD student in computational imaging. I combine physical models of optical instruments with deep learning to read scenes from limited, noisy measurements, across optical hardware, simulation and networks."
           },
           {
             "page": 1,
@@ -1112,79 +1070,79 @@
             "kind": "bullet",
             "source": "projects.loop.bullets[0]",
             "top": 328.15,
-            "bottom": 289.25,
-            "text": "Loop differential ghost imaging reduces spatial noise asymmetry for 1D optical phased-array line modulation; validated with a noise-symmetry metric, numerical simulations and spatial-light-modulator-generated line patterns."
+            "bottom": 301.55,
+            "text": "Loop differential ghost imaging reduces spatial noise asymmetry for 1D optical phased-array line modulation; validated in simulation and with line patterns from a spatial light modulator."
           },
           {
             "page": 1,
             "kind": "section",
             "source": "",
-            "top": 284.25,
-            "bottom": 253.25,
+            "top": 296.55,
+            "bottom": 265.55,
             "text": "Current Research"
           },
           {
             "page": 1,
             "kind": "body",
             "source": "narrative.current_summary",
-            "top": 253.25,
-            "bottom": 221.65,
-            "text": "Time-domain diffuse optical tomography for 3D brain imaging; acquisition-aware single-pixel sensing on an optical bench; exploratory question answering from measurements with a frozen vision–language model."
+            "top": 265.55,
+            "bottom": 233.95,
+            "text": "3D brain imaging with time-domain diffuse optical tomography; single-pixel sensing that adapts to its own noise, tested on an optical bench."
           },
           {
             "page": 1,
             "kind": "section",
             "source": "",
-            "top": 221.65,
-            "bottom": 190.65,
+            "top": 233.95,
+            "bottom": 202.95,
             "text": "Open Source & Tools"
           },
           {
             "page": 1,
             "kind": "body",
             "source": "internship_technical[0]",
-            "top": 190.65,
-            "bottom": 165.05,
-            "text": "Open source · remote-gpu-trainer, an agent skill for Claude Code and Codex that runs, verifies and delivers GPU experiments"
+            "top": 202.95,
+            "bottom": 189.65,
+            "text": "Open source · remote-gpu-trainer, an agent skill for Claude Code and Codex that runs and verifies GPU experiments"
           },
           {
             "page": 1,
             "kind": "body",
             "source": "internship_technical[1]",
-            "top": 165.05,
-            "bottom": 139.45,
-            "text": "Tools & lab · PyTorch, MATLAB, COMSOL; DMD/SLM illumination, single-pixel detection, optical alignment and system integration"
+            "top": 189.65,
+            "bottom": 176.35,
+            "text": "Tools & lab · PyTorch, MATLAB, COMSOL; DMD/SLM illumination, single-pixel detection, optical system integration"
           },
           {
             "page": 1,
             "kind": "body",
             "source": "internship_technical[2]",
-            "top": 139.45,
-            "bottom": 126.15,
+            "top": 176.35,
+            "bottom": 163.05,
             "text": "Device modeling · Geometry optimization of electro-optic phased arrays for beam steering"
           },
           {
             "page": 1,
             "kind": "section",
             "source": "",
-            "top": 126.15,
-            "bottom": 95.15,
+            "top": 163.05,
+            "bottom": 132.05,
             "text": "Award & Service"
           },
           {
             "page": 1,
             "kind": "body",
             "source": "awards[0]",
-            "top": 95.15,
-            "bottom": 80.85,
+            "top": 132.05,
+            "bottom": 117.75,
             "text": "2024 · Second Prize, National Post-Graduate Mathematical Contest in Modeling · Code"
           },
           {
             "page": 1,
             "kind": "body",
             "source": "service[0]",
-            "top": 80.85,
-            "bottom": 66.55,
+            "top": 117.75,
+            "bottom": 103.45,
             "text": "Reviewer · IEEE TIP, IEEE TCI, Optics Express, Optics Letters (2025–2026)"
           }
         ]

@@ -30,6 +30,7 @@
   <div class="page-shell" id="top">
     <header class="site-header">
       <nav aria-label="Main navigation">
+        <a class="home-link" href="#top">@@NAME@@</a>
         <a href="#research">Research</a>
         <a href="#publications">Publications</a>
         <a href="#software">Code</a>
@@ -39,24 +40,22 @@
     </header>
     <main id="main">
       <section class="intro" aria-labelledby="name-heading">
-        <div class="intro-heading">
-          <h1 id="name-heading">@@NAME@@ @@CHINESE_NAME@@</h1>
-          <p class="field">@@FIELD@@</p>
-        </div>
-        @@PORTRAIT@@
-        <div class="intro-copy">
-          <div class="affiliations">
-            <div class="institutional-identity">@@IDENTITY@@</div>
+        <div class="identity">
+          @@PORTRAIT@@
+          <div class="intro-heading">
+            <h1 id="name-heading">@@NAME@@ @@CHINESE_NAME@@</h1>
+            <p class="field">@@FIELD@@</p>
+            <div class="affiliations">@@IDENTITY@@</div>
           </div>
+        </div>
+        <p class="research-question">@@HERO@@</p>
+        <div class="intro-detail">
           <div class="intro-links">
             <div class="cv-links" aria-label="Download curricula vitae">@@CV_LINKS@@</div>
             <ul class="primary-profiles" aria-label="Primary academic profiles">@@PRIMARY_PROFILES@@</ul>
             <p class="hero-email">@@EMAIL@@</p>
           </div>
-        </div>
-        <div class="intro-statement">
-          <p class="research-question">@@HERO@@</p>
-          <p class="bio">@@BIO@@</p>
+          @@BIO@@
           @@PERSONAL@@
         </div>
       </section>
@@ -66,50 +65,57 @@
           <h2 id="research-heading">Selected research</h2>
           <a class="section-link" href="#publications">All publications</a>
         </div>
-        @@RESEARCH_QUESTIONS@@
-        <div class="research-list">@@SELECTED_RESEARCH@@</div>
+        @@SELECTED_RESEARCH@@
       </section>
 
-      <section class="section news-section" id="news" aria-labelledby="news-heading">
-        <details class="news-disclosure">
-          <summary><h2 id="news-heading">News <span>Latest updates</span></h2></summary>
-          <ul class="news-list">@@NEWS@@</ul>
-        </details>
+      <section class="section record news-section" id="news" aria-labelledby="news-heading">
+        <div class="section-heading"><h2 id="news-heading">News</h2></div>
+        <div class="section-body">
+          @@NEWS@@
+        </div>
       </section>
 
-      <section class="section directions-section" id="directions" aria-labelledby="directions-heading">
+      <section class="section record directions-section" id="directions" aria-labelledby="directions-heading">
         <div class="section-heading"><h2 id="directions-heading">Current directions</h2></div>
-        <ol class="directions-list">@@DIRECTIONS@@</ol>
-        @@DIRECTION_PARAGRAPH@@
+        <div class="section-body">
+          <ol class="directions-list">@@DIRECTIONS@@</ol>
+          @@DIRECTION_PARAGRAPH@@
+        </div>
       </section>
 
-      <section class="section publications-section" id="publications" aria-labelledby="publications-heading">
+      <section class="section record publications-section" id="publications" aria-labelledby="publications-heading">
         <div class="section-heading">
           <h2 id="publications-heading">Publications</h2>
           <p class="section-note">@@PUBLICATION_COUNT@@ papers, newest first<a href="publications.bib" download>All BibTeX (.bib)</a></p>
         </div>
-        <ol class="publications-list">@@PUBLICATIONS@@</ol>
+        <div class="section-body">
+          @@PUBLICATIONS@@
+        </div>
       </section>
 
-      <section class="section software-section" id="software" aria-labelledby="software-heading">
+      <section class="section record software-section" id="software" aria-labelledby="software-heading">
         <div class="section-heading"><h2 id="software-heading">Research code</h2></div>
-        <ul class="software-list">@@SOFTWARE@@</ul>
+        <div class="section-body">
+          @@SOFTWARE@@
+        </div>
       </section>
 
-      <section class="section background-section" id="background" aria-labelledby="background-heading">
+      <section class="section record background-section" id="background" aria-labelledby="background-heading">
         <div class="section-heading"><h2 id="background-heading">Background</h2></div>
-        <div class="background-grid">
+        <div class="section-body background-grid">
           <div class="background-column"><h3>Education</h3><ul class="background-list">@@EDUCATION@@</ul></div>
           <div class="background-column research-background"><h3>Additional experience</h3>@@RESEARCH_BACKGROUND@@</div>
+          @@AWARDS@@
         </div>
-        @@AWARDS@@
       </section>
 
-      <section class="section contact-section" id="contact" aria-labelledby="contact-heading">
+      <section class="section record contact-section" id="contact" aria-labelledby="contact-heading">
         <div class="section-heading"><h2 id="contact-heading">Contact</h2></div>
-        @@WELCOME@@
-        <p class="contact-email">@@EMAIL@@</p>
-        <div class="academic-profiles"><ul>@@PROFILES@@</ul></div>
+        <div class="section-body">
+          @@WELCOME@@
+          <p class="contact-email">@@EMAIL@@</p>
+          <div class="academic-profiles"><ul>@@PROFILES@@</ul></div>
+        </div>
       </section>
     </main>
     <footer class="site-footer">

@@ -21,7 +21,7 @@ import shutil
 from typing import Any
 from urllib.parse import urlsplit
 
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageChops, ImageDraw, ImageFont
 
 
 SOURCE_DIR = Path(__file__).resolve().parent
@@ -42,6 +42,13 @@ MARK_SHAPES = (  # path, gradient start and end on the grid (None: flat), theme.
     ("M14 14H18V18H14Z", None, ("pixel", "pixel")),
 )
 MARK_KEYS = ("tile", "tile_to", "light", "light_to", "signal", "signal_to", "pixel")
+# What a visitor sees before opening "More"; the lists behind it can grow without lengthening the page.
+RESEARCH_SHOWN, NEWS_SHOWN, PUBLICATIONS_SHOWN, CODE_SHOWN = 3, 4, 5, 3
+# Displayed figure widths, kept in step with style.css: the lead work spans the page, later ones share a row.
+FIGURE_SIZES = (
+    "(max-width: 734px) calc(100vw - 72px), (max-width: 1199px) calc(100vw - 144px), 1040px",
+    "(max-width: 734px) calc(100vw - 72px), (max-width: 1199px) calc(50vw - 100px), 484px",
+)
 MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 
 
@@ -161,7 +168,7 @@ def author_list(publication: dict[str, Any], person: dict[str, Any]) -> str:
     return ", ".join(
         f'<strong class="self-author">{e(name)}</strong>'
         if str(name).casefold() in names
-        else e(name)
+        else f"<span>{e(name)}</span>"  # a name is never split over two lines
         for name in authors
     )
 
@@ -181,7 +188,7 @@ def venue_line(publication: dict[str, Any], *, full: bool = True) -> str:
             parts.append(e(volume) + (f"({e(issue)})" if issue else ""))
         pages = str(publication.get("pages", "") or "").strip()
         if pages:
-            parts.append(e(pages))
+            parts.append(f'<span class="pages">{e(pages)}</span>')
     year = str(publication.get("year", "") or "").strip()
     if year:
         parts.append(e(year))
@@ -267,12 +274,21 @@ def save_webp(image: Image.Image, path: Path) -> None:
     image.save(path, "WEBP", quality=82, method=6)
 
 
+def blank_rows(image: Image.Image) -> tuple[float, float]:
+    """White above and below the drawing, in percent of its width. The page takes it off its own
+    padding, so every figure sits centred by what is drawn; the image itself is never cropped."""
+    drawn = ImageChops.difference(image, Image.new("RGB", image.size, "#ffffff")).convert("L").point(lambda v: 255 * (v > 12))
+    _, top, _, bottom = drawn.getbbox()
+    return 100 * top / image.width, 100 * (image.height - bottom) / image.width
+
+
 def derive_images(figure_records: dict[str, Any], source_dir: Path, output_dir: Path) -> dict[str, Any]:
     """Responsive previews of the whole reviewed originals (never cropped or edited)."""
     derived: dict[str, Any] = {"figures": {}, "portrait": []}
     for record in figure_records["figures"]:
         with Image.open(source_dir / record["path"]) as original:
             whole = original.convert("RGB")
+        record["blank"] = blank_rows(whole)
         variants = []
         for width in sorted({min(w, whole.width) for w in figure_records["preview_widths"]}):
             height = round(whole.height * width / whole.width)
@@ -397,52 +413,57 @@ def write_icons(output_dir: Path, mark: dict[str, str]) -> None:
     mark_icon(180, mark, radius=0).convert("RGB").save(output_dir / "apple-touch-icon.png", optimize=True)
 
 
-def text_card(path: Path, title: str, subtitle: str, footer: str, source_dir: Path, palette: dict[str, str]) -> None:
-    """A 1200×630 type-only link-preview card: name, a subtitle of at most two lines, a footer.
+def text_card(path: Path, title: str, lines: list[str], footer: str, source_dir: Path, palette: dict[str, str]) -> None:
+    """A 1200×630 type-only link-preview card in the homepage's own terms: the name, one large
+    statement whose last of several lines takes the link colour, a grey footer.
 
     No portrait: LinkedIn already shows the profile photo beside a link preview, and a
     portrait cropped to 1.91:1 loses the top of the head. Large type stays legible at the
     237×124 px LinkedIn Featured thumbnail.
     """
-    fonts = source_dir / "fonts"
-    heading = ImageFont.truetype(str(fonts / "NotoSans-Bold.ttf"), 112)
-    body = ImageFont.truetype(str(fonts / "NotoSans-Regular.ttf"), 54)
-    small = ImageFont.truetype(str(fonts / "NotoSans-Regular.ttf"), 30)
-    card = Image.new("RGB", (1200, 630), palette["bg"])
+    up = 4  # drawn four times larger, so that letters keep their exact spacing
+    x, width = 96 * up, 1008 * up
+    card = Image.new("RGB", (1200 * up, 630 * up), palette["bg"])
     draw = ImageDraw.Draw(card)
-    x, width = 110, 980  # equal 110 px side margins
-    lines = [subtitle]
-    if draw.textlength(subtitle, font=body) > width:
-        head, _, tail = subtitle.partition(" & ")
-        lines = [head + " &", tail] if tail else subtitle.rsplit(" ", 1)
-    # Offsets from the title's top; the whole block is centred vertically.
-    rows = [(title, heading, palette["ink"], 0)]
-    rows += [(line, body, palette["link"], 150 + 64 * i) for i, line in enumerate(lines)]
-    rows.append((footer, small, palette["muted"], 150 + 64 * len(lines) + 44))
-    for text, font, _, _ in rows:
-        if draw.textlength(text, font=font) > width:
-            raise ValueError(f"Card text overflows its 110 px margins: {text!r}")
-    bottom = rows[-1][3] + small.getbbox(footer)[3]
-    top = (630 - (bottom + 40)) // 2 + 40
-    draw.rectangle((x, top - 40, x + 95, top - 35), fill=palette["accent"])
-    for text, font, colour, offset in rows:
-        draw.text((x, top + offset), text, font=font, fill=colour)
-    card.save(path, optimize=True)
+
+    def face(weight: str, size: int) -> ImageFont.FreeTypeFont:
+        return ImageFont.truetype(str(source_dir / "fonts" / f"Inter-{weight}.ttf"), size * up, layout_engine=ImageFont.Layout.BASIC)
+
+    def measure(text: str, font: ImageFont.FreeTypeFont, tracking: float) -> float:
+        return font.getlength(text) + tracking * font.size * (len(text) - 1)
+
+    def write(y: float, text: str, font: ImageFont.FreeTypeFont, colour: str, tracking: float) -> None:
+        if measure(text, font, tracking) > width:
+            raise ValueError(f"Card text overflows its margins: {text!r}")
+        left = float(x)
+        for k, letter in enumerate(text):  # by pairs, so that kerning survives the tracking
+            draw.text((left, y * up), letter, font=font, fill=colour, anchor="ls")
+            left += font.getlength(text[k:k + 2]) - font.getlength(text[k + 1:k + 2]) + tracking * font.size
+
+    size = next(s for s in range(132, 40, -1) if max(measure(line, face("SemiBold", s), -.028) for line in lines) <= width)
+    step = 1.12 * size
+    write(118, title, face("SemiBold", 42), palette["ink"], -.014)
+    first = 350 - step * (len(lines) - 1) / 2 + .36 * size
+    for k, line in enumerate(lines):
+        write(first + k * step, line, face("SemiBold", size), palette["link" if k and k == len(lines) - 1 else "ink"], -.028)
+    write(548, footer, face("Regular", 30), palette["muted"], -.006)
+    card.resize((1200, 630), Image.LANCZOS).save(path, optimize=True)
 
 
-def card_version(title: str, subtitle: str, footer: str, palette: dict[str, str]) -> str:
+def card_version(title: str, lines: list[str], footer: str, palette: dict[str, str]) -> str:
     """Changes with a card's text, colours or layout code. LinkedIn caches a preview image by
     its URL, so the og:image URL carries this version and a new card is fetched anew."""
-    payload = json.dumps([title, subtitle, footer, palette, inspect.getsource(text_card)], ensure_ascii=False, sort_keys=True)
+    payload = json.dumps([title, lines, footer, palette, inspect.getsource(text_card)], ensure_ascii=False, sort_keys=True)
     return hashlib.sha256(payload.encode("utf-8")).hexdigest()[:10]
 
 
 def social_card(profile: dict[str, Any], source_dir: Path, output_dir: Path, palette: dict[str, str]) -> str:
-    """The homepage's og:image: name, field and one identity line (the PhD only). Returns its version."""
+    """The homepage's og:image: name, statement and one identity line (the PhD only). Returns its version."""
     person = profile["person"]
+    lines = re.split(r"(?<=[.,])\s+", profile["narrative"]["hero"])
     footer = f'{person["position"]} · {person["institution"]}   ·   {urlsplit(person["homepage"]).netloc}'.replace("'", "’")
-    text_card(output_dir / "social-card.png", person["name"], profile["narrative"]["field"], footer, source_dir, palette)
-    return card_version(person["name"], profile["narrative"]["field"], footer, palette)
+    text_card(output_dir / "social-card.png", person["name"], lines, footer, source_dir, palette)
+    return card_version(person["name"], lines, footer, palette)
 
 
 def portrait_image(record: dict[str, Any], variants: list[dict[str, Any]], name: str) -> str:
@@ -452,10 +473,15 @@ def portrait_image(record: dict[str, Any], variants: list[dict[str, Any]], name:
         f'<a class="portrait-link" href="{e(record["path"])}" '
         f'aria-label="Open full-size portrait of {e(name)}">'
         f'<img src="{e(default["path"])}" srcset="{srcset(variants)}" '
-        'sizes="(max-width: 650px) 88px, 120px" '
+        'sizes="(max-width: 734px) 72px, 104px" '
         f'alt="{e(record["alt"])}" width="{default["width"]}" height="{default["height"]}" '
         'loading="eager" fetchpriority="high" decoding="async"></a></figure>'
     )
+
+
+def biography(text: str) -> str:
+    """Two paragraphs, split at blank lines, set side by side: the principle and its evidence, then the current work and the aim."""
+    return "\n          ".join(f'<p class="bio">{e(part)}</p>' for part in text.split("\n\n"))
 
 
 def highlights(project: dict[str, Any]) -> str:
@@ -487,22 +513,24 @@ def contribution_details(project: dict[str, Any], publication: dict[str, Any], p
     )
 
 
-def research_questions(projects: list[dict[str, Any]]) -> str:
-    """Native links remain useful without JavaScript; emphasis adds orientation."""
-    topics = (
-        ("design", "Measurement design", "How should light be measured?", ("shsi",), "Sparse Hadamard"),
-        ("representation", "Representation", "How should measurements be mapped into space?", ("lift",), "The Lift Spectrum"),
-        ("inference", "Inference paths", "Which computation fits the task?", ("lift", "loop"), "Lift · LDGI"),
+def with_more(entries: list[str], shown: int, noun: str, tag: str, css: str) -> str:
+    """The first entries stay in view; the rest open in place through one native disclosure."""
+    def block(part: list[str], more: str = "") -> str:
+        return f'<{tag} class="{css}{more}">' + "\n".join(part) + f"</{tag}>"
+
+    if len(entries) <= shown:
+        return block(entries)
+    rest = entries[shown:]
+    return (
+        f'{block(entries[:shown])}\n        <details class="more"><summary>'
+        f'<span class="more-closed">More {noun}<span class="more-count">{len(rest)}</span></span>'
+        f'<span class="more-open">Show less</span></summary>{block(rest, " more-list")}</details>'
     )
-    present = {str(project["id"]) for project in projects}
-    if not {"lift", "shsi", "loop"}.issubset(present):
-        return ""
-    links = "".join(
-        f'<a href="#research-{works[0]}" data-research-question="{key}" data-related-works="{" ".join(works)}">'
-        f'<strong>{label}</strong><span>{question}</span><small>{titles}</small></a>'
-        for key, label, question, works, titles in topics
-    )
-    return f'<nav class="question-map" aria-label="Explore research by question">{links}</nav>'
+
+
+def unbroken(text: Any) -> str:
+    """Heading text in which a hyphenated compound stays on one line."""
+    return re.sub(r"\w+(?:-\w+)+", r"<span>\g<0></span>", e(text))
 
 
 def selected_research(
@@ -529,14 +557,15 @@ def selected_research(
         variants = previews[publication_id]
         default = next(v for v in variants if v["width"] == 640)
         aspect = figure["width"] / figure["height"]
+        above, below = figure["blank"]
         figure_html = (
-            '<figure class="research-figure">'
+            f'<figure class="research-figure" style="--above: {above:.2f}%; --below: {below:.2f}%">'
             f'<a class="figure-link" href="{e(figure["path"])}" '
             f'aria-label="Open {e(figure["figure"])} of {e(title)} at full size">'
             f'<img src="{e(default["path"])}" srcset="{srcset(variants)}" '
-            'sizes="(max-width: 650px) 260px, 210px" '
+            f'sizes="{FIGURE_SIZES[index > 1]}" '
             f'alt="{e(figure["alt"])}" width="{default["width"]}" height="{default["height"]}" '
-            f'loading="{"eager" if index == 1 else "lazy"}" decoding="async"></a></figure>'
+            f'loading="{"eager" if index == 1 else "lazy"}" decoding="sync"></a></figure>'
         )
         resources = publication_links(publication, project)
         context = str(project.get("context", "") or "").strip()
@@ -547,14 +576,15 @@ def selected_research(
             )
         entries.append(
             f'<article class="research-entry" id="research-{e(entry_id)}" style="--ar: {aspect:.4f}">'
-            f'{figure_html}<div class="work-body">'
-            f'<h3 class="work-finding">{e(str(project.get("summary", "")).strip())}</h3>'
-            f'<p class="paper-title">{link(title, publication["url"])}</p>'
+            f'<div class="work-claim"><p class="work-question">{e(project["question"])}</p>'
+            f'<h3 class="work-finding">{unbroken(str(project.get("summary", "")).strip())}</h3></div>'
+            f'{figure_html}<div class="work-body"><div class="work-source">'
+            f'<p class="paper-title"><a href="{e(url(publication["url"]))}">{unbroken(title)}</a></p>'
             f'<p class="work-meta">{venue_line(publication, full=False)}</p>'
-            f'{context_html}'
+            f'{context_html}</div>'
             f'{resources}{contribution_details(project, publication, person)}</div></article>'
         )
-    return "\n".join(entries), selected_ids
+    return with_more(entries, RESEARCH_SHOWN, "research", "div", "research-list"), selected_ids
 
 
 def all_publications(publications: list[dict[str, Any]], selected_ids: set[str], person: dict[str, Any]) -> str:
@@ -565,12 +595,12 @@ def all_publications(publications: list[dict[str, Any]], selected_ids: set[str],
         entries.append(
             f'<li class="publication publication-entry{" is-selected" if selected else ""}" '
             f'id="publication-{e(slug(publication["id"]))}" data-publication-id="{e(publication["id"])}">'
-            f'<h3>{link(publication["title"], publication["url"])}</h3>'
+            f'<h3><a href="{e(url(publication["url"]))}">{unbroken(publication["title"])}</a></h3>'
             f'<p class="authors">{author_list(publication, person)}</p>'
             f'<p class="venue">{venue_line(publication)}</p>'
             f'{publication_links(publication)}</li>'
         )
-    return "\n".join(entries)
+    return with_more(entries, PUBLICATIONS_SHOWN, "publications", "ol", "publications-list")
 
 
 def news(rows: list[dict[str, Any]]) -> str:
@@ -588,9 +618,11 @@ def news(rows: list[dict[str, Any]]) -> str:
             body = e(before) + link(target, row["url"]) + e(after)
         else:
             body = e(text)
+        if row.get("venue"):
+            body = body.replace(e(row["venue"]), f'<cite>{e(row["venue"])}</cite>', 1)
         label = f'{MONTHS[int(match[2]) - 1]} {match[1]}'
         entries.append(f'<li><time datetime="{e(row["date"])}">{e(label)}</time><p>{body}</p></li>')
-    return "\n".join(entries)
+    return with_more(entries, NEWS_SHOWN, "news", "ul", "news-list")
 
 
 def current_directions(directions: list[dict[str, Any]]) -> str:
@@ -650,12 +682,13 @@ def appointments(rows: list[dict[str, Any]]) -> str:
 
 
 def software(rows: list[dict[str, Any]]) -> str:
-    return "\n".join(
+    entries = [
         '<li class="software-entry">'
         f'<h3>{link(row.get("name", ""), row["url"])}</h3>'
         f'<p>{e(row.get("description", ""))}</p></li>'
         for row in rows
-    )
+    ]
+    return with_more(entries, CODE_SHOWN, "code", "ul", "software-list")
 
 
 def profile_links(rows: list[dict[str, Any]], *, primary: bool = False) -> str:
@@ -680,7 +713,7 @@ def awards(rows: list[dict[str, Any]]) -> str:
     if not rows:
         return ""
     items = "".join(
-        f'<li><span>{e(row.get("title", ""))}</span>'
+        f'<li><span>{e(row.get("title", ""))}</span> '
         f'<span class="entry-dates">{e(row.get("year", ""))}</span>'
         + (f' {link("Code", row["code_url"])}' if row.get("code_url") else "")
         + "</li>"
@@ -693,7 +726,7 @@ def service(rows: list[dict[str, Any]]) -> str:
     if not rows:
         return ""
     items = "".join(
-        f'<li><span>{e(row["role"])} for {e(", ".join(row["venues"][:-1]))} and {e(row["venues"][-1])}</span>'
+        f'<li><span>{e(row["role"])} for {e(", ".join(row["venues"][:-1]))} and {e(row["venues"][-1])}</span> '
         f'<span class="entry-dates">{e(row["years"])}</span></li>'
         for row in rows
     )
@@ -888,10 +921,11 @@ def build(profile: dict[str, Any], output_dir: Path, *, source_dir: Path | None 
     updated = date.fromisoformat(str(profile.get("updated", "2026-10-11"))).strftime("%B %Y")
     title = " ".join(filter(None, (person["name"], name_zh))) + f' · {narrative["field"]}'
     structured = {
-        "@context": "https://schema.org",
         "@type": "Person",
+        "@id": SITE_URL + "#person",
         "name": person["name"],
         "alternateName": name_zh,
+        "description": description,
         "url": SITE_URL,
         "image": SITE_URL + "assets/portrait-480.webp",
         "jobTitle": person.get("position", ""),
@@ -901,21 +935,24 @@ def build(profile: dict[str, Any], output_dir: Path, *, source_dir: Path | None 
         "knowsAbout": profile.get("platform_copy", {}).get("keywords", []),
         "sameAs": [url(row["url"]) for row in profiles],
     }
+    # Google reads a page about one person as a ProfilePage whose main entity is that person.
+    structured = {"@context": "https://schema.org", "@type": "ProfilePage", "url": SITE_URL,
+                  "dateModified": str(profile.get("updated", "")), "mainEntity": structured}
     structured_json = json.dumps(structured, ensure_ascii=False, indent=2)
     structured_json = structured_json.replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026")
     replacements = {
         "TITLE": e(title),
         "DESCRIPTION": e(description),
         "SOCIAL_IMAGE": e(f"{SITE_URL}social-card.png?v={social_version}"),
-        "SOCIAL_ALT": e(f'{person["name"]}: {narrative.get("field", "")}'),
+        "SOCIAL_ALT": e(f'{person["name"]}. {narrative["hero"]}'),
         "STRUCTURED_DATA": structured_json,
         "NAME": e(person["name"]),
         "CHINESE_NAME": f'<span lang="zh-Hans" class="chinese-name">{e(name_zh)}</span>' if name_zh else "",
         "PORTRAIT": portrait_image(portrait, derived["portrait"], str(person["name"])),
         "IDENTITY": institution,
         "FIELD": e(narrative["field"]),
-        "HERO": e(narrative["hero"]),
-        "BIO": e(narrative["bio"]),
+        "HERO": " ".join(f"<span>{e(s)}</span>" for s in re.split(r"(?<=[.,])\s+", narrative["hero"])).replace("part scene", "part\u00a0scene"),  # one unit on a phone
+        "BIO": biography(str(narrative["bio"])),
         "RESEARCH_BACKGROUND": "".join(f'<p><strong>{e(row["title"])}</strong> · {e(row["summary"])}</p>' for row in sequence(profile, "research_background")),
         "WELCOME": f'<p class="welcome">{e(welcome)}</p>' if welcome else "",
         "PERSONAL": f'<p class="personal">{e(narrative["personal"])}</p>' if narrative.get("personal") else "",
@@ -924,7 +961,6 @@ def build(profile: dict[str, Any], output_dir: Path, *, source_dir: Path | None 
         "PRIMARY_PROFILES": profile_links(profiles, primary=True),
         "NEWS": news(sequence(profile, "news")),
         "SELECTED_RESEARCH": selected,
-        "RESEARCH_QUESTIONS": research_questions(projects),
         "DIRECTIONS": current_directions(sequence(profile, "directions")),
         "DIRECTION_PARAGRAPH": f'<p class="future-paragraph">{e(direction)}</p>' if direction else "",
         "PUBLICATIONS": all_publications(publications, selected_ids, person),
@@ -935,7 +971,7 @@ def build(profile: dict[str, Any], output_dir: Path, *, source_dir: Path | None 
         "THEME_META": theme_meta(theme),
         "EDUCATION": education(sequence(profile, "education"), sequence(profile, "appointments")),
         "AWARDS": awards(sequence(profile, "awards")) + service(sequence(profile, "service")),
-        "SOFTWARE": software([row for row in sequence(profile, "software") if row["name"] in profile["additional_code_ids"]]),
+        "SOFTWARE": software(sorted((row for row in sequence(profile, "software") if row["name"] in profile["additional_code_ids"]), key=lambda row: profile["additional_code_ids"].index(row["name"]))),
         "PROFILES": profile_links(profiles),
         "UPDATED": e(updated),
     }

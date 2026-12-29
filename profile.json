@@ -13,18 +13,18 @@
     "institution": "Xi'an Jiaotong University"
   },
   "narrative": {
-    "hero": "An image is not always the most robust route to inference.",
+    "hero": "Physics for the instrument, learning for the scene. The image is optional.",
     "field": "Computational imaging & robust image-free sensing",
-    "bio": "I study how optical measurements become reliable spatial information under limited sampling and noise, from designing the measurements to mapping them into space, with or without forming an image. I now work on time-domain diffuse optical tomography for brain imaging, inferring 3D distributions of optical properties from photon time-of-flight measurements. My long-term aim is to help robots interpret the physical world from raw measurements and physical models.",
+    "bio": "Every measurement is part scene, part instrument. I model the instrument so that its patterns and noise are not mistaken for the scene, and train networks to read the scene, with or without an image. In single-pixel sensing, physics alone recovers targets behind scattering glass, and learning straight from the measurements holds up in noise where the route through a reconstructed image falls behind.\n\nThe brain is the hardest case: photons return through the skull with arrival times shaped by both the tissue and the instrument. I now work on inferring the brain's 3D optical properties from those times, with time-domain diffuse optical tomography. My long-term aim is to help robots interpret the physical world the same way: from raw measurements and physical models.",
     "direction": "",
     "welcome": "I welcome research collaborations and internships that combine measurements and physical models to help machines learn and reason reliably, with applications in scientific discovery and embodied systems.",
     "personal": "Outside the lab: basketball, fitness and travel.",
-    "resume_summary": "Computational imaging and robust image-free sensing: designing optical measurements and mapping them into space, with or without forming an image, for reliable inference under limited sampling and noise.",
+    "resume_summary": "I use physics to account for the instrument, and learning to read the scene: shown in single-pixel sensing through scattering and noise, now extending to 3D brain imaging.",
     "long_term": "",
-    "internship_summary": "PhD student working on computational imaging and robust image-free sensing: designing optical measurements and mapping them into space for direct inference.",
-    "current_summary": "Time-domain diffuse optical tomography for 3D brain imaging; acquisition-aware single-pixel sensing on an optical bench; exploratory question answering from measurements with a frozen vision–language model.",
-    "meta_description": "Yuyuan Han studies reliable inference from optical measurements: computational imaging, image-free sensing and time-domain optical brain imaging.",
-    "short_bio": "An image is not always the most robust route to inference. I study how optical measurements become reliable spatial information under limited sampling and noise, from designing the measurements to mapping them into space, with or without forming an image."
+    "internship_summary": "PhD student in computational imaging. I combine physical models of optical instruments with deep learning to read scenes from limited, noisy measurements, across optical hardware, simulation and networks.",
+    "current_summary": "3D brain imaging with time-domain diffuse optical tomography; single-pixel sensing that adapts to its own noise, tested on an optical bench.",
+    "meta_description": "Yuyuan Han, PhD student at Xi'an Jiaotong University. Physics for the instrument, learning for the scene: image-free sensing and optical brain imaging.",
+    "short_bio": "Physics for the instrument, learning for the scene. The image is optional. I model the instrument so that its patterns and noise are not mistaken for the scene, and train networks to read the scene, with or without an image."
   },
   "profiles": [
     {
@@ -41,7 +41,7 @@
     },
     {
       "name": "LinkedIn",
-      "url": "https://www.linkedin.com/in/yuyuan-han-874818440/"
+      "url": "https://www.linkedin.com/in/hanyuyuan6/"
     },
     {
       "name": "ResearchGate",
@@ -65,7 +65,8 @@
       "advisor_url": "https://faculty.xjtu.edu.cn/huaibinzheng/zh_CN/index.htm",
       "start": "2022-09",
       "end": null,
-      "display_dates": "2022–present"
+      "display_dates": "2022–present",
+      "expected": "2029"
     },
     {
       "institution": "Northwest University",
@@ -94,7 +95,8 @@
       "id": "lift",
       "title": "The Lift Spectrum · Robust image-free sensing",
       "status": "Preprint",
-      "summary": "As detector noise grows, inferring directly from single-pixel measurements overtakes reconstructing an image first; the measurement-to-space mapping explains why.",
+      "question": "Learning for the scene",
+      "summary": "As detector noise grows, direct inference overtakes reconstructing an image first, which hands the network that noise 20–70 times stronger.",
       "bullets": [
         "Showed that the mapping from single-pixel measurements to space shapes noise robustness: reconstruction-first leads on clean data, but direct inference overtakes it between 30 and 20 dB SNR (clean-trained models).",
         "Content-adaptive lift with task-prioritized loss scheduling: 3.1–21.7 percentage-point foreground mIoU gains at 3.13% sampling and 20 dB SNR across three simulated datasets; optical-bench proof of concept."
@@ -109,7 +111,7 @@
         "Reconstruction is the wrong inference target but the right learning signal",
         "Proof of concept on a real single-pixel bench, no fine-tuning"
       ],
-      "context": "Single-pixel segmentation · clean training, noisy testing",
+      "context": "Single-pixel segmentation · every model trained on the same clean data, tested in noise",
       "detail_points": [
         "Spectrum: the lift, which maps the 1D measurement sequence into 2D space, ranges from fixed reconstruction to a learned static projection to content-adaptive attention.",
         "Reversal: with all models trained on clean data, reconstruction-first segmentation leads without noise, but direct inference overtakes it between 30 and 20 dB measurement SNR.",
@@ -146,7 +148,8 @@
       "id": "shsi",
       "title": "Sparse Hadamard single-pixel imaging",
       "status": "Published",
-      "summary": "Tunable sparse Hadamard patterns preserve orthogonality and improve noise resilience, supported by a sparsity-dependent noise model.",
+      "question": "Physics for the instrument",
+      "summary": "Behind ground glass, sparse Hadamard patterns recover a target that conventional patterns lose in noise, without training or priors.",
       "bullets": [
         "Tunable sparse Hadamard patterns retain orthogonality and improve noise resilience, with two training-free modes and a sparsity-dependent noise model tested in simulations and through-scattering optical experiments."
       ],
@@ -166,9 +169,10 @@
       "id": "loop",
       "title": "LDGI · Ghost imaging for optical phased-array line patterns",
       "status": "Published",
-      "summary": "Loop differential ghost imaging corrects spatial noise asymmetry in ghost imaging with one-dimensional optical phased-array line patterns.",
+      "question": "Physics for the instrument",
+      "summary": "With one-dimensional optical phased-array line patterns, standard ghost imaging returns stripes; loop differential processing recovers the object.",
       "bullets": [
-        "Loop differential ghost imaging reduces spatial noise asymmetry for 1D optical phased-array line modulation; validated with a noise-symmetry metric, numerical simulations and spatial-light-modulator-generated line patterns."
+        "Loop differential ghost imaging reduces spatial noise asymmetry for 1D optical phased-array line modulation; validated in simulation and with line patterns from a spatial light modulator."
       ],
       "role": "First author",
       "period": "2025",
@@ -185,19 +189,14 @@
   ],
   "directions": [
     {
-      "title": "Acquisition-aware single-pixel sensing",
-      "status": "Ongoing",
-      "description": "Single-pixel sensing that accounts for the conditions under which measurements are acquired, tested in optical-bench experiments; manuscript in preparation."
-    },
-    {
-      "title": "Question answering from measurements",
-      "status": "Exploratory",
-      "description": "Testing whether a frozen vision–language model can answer questions about a scene directly from its single-pixel measurements."
-    },
-    {
       "title": "3D optical brain imaging",
       "status": "Ongoing",
-      "description": "Time-domain diffuse optical tomography: inferring the 3D distribution of optical properties from photon time-of-flight measurements."
+      "description": "What can photon arrival times reveal about the brain in 3D? Studied with time-domain diffuse optical tomography."
+    },
+    {
+      "title": "Sensors that adapt to their own noise",
+      "status": "Ongoing",
+      "description": "Which patterns are worth projecting, and when has a sensor measured enough? Tested on an optical bench."
     }
   ],
   "publications": [
@@ -488,7 +487,7 @@
     {
       "name": "remote-gpu-trainer",
       "url": "https://github.com/Hanyuyuan6/remote-gpu-trainer",
-      "description": "Open-source agent skill for Claude Code and Codex that runs, verifies and delivers GPU experiments.",
+      "description": "Open-source agent skill for Claude Code and Codex that runs and verifies GPU experiments.",
       "github_about": "Agent Skill for Claude Code, Codex and others: run deep-learning experiments on rented GPUs end to end, unattended and verified"
     }
   ],
@@ -536,10 +535,10 @@
     }
   ],
   "platform_copy": {
-    "github_bio": "An image is not always the most robust route to inference. Computational imaging · Image-free sensing · Optical tomography.",
+    "github_bio": "Physics for the instrument, learning for the scene. The image is optional. Computational imaging · Image-free sensing · Optical tomography.",
     "linkedin_headline": "PhD student at Xi'an Jiaotong University | Computational imaging & robust image-free sensing",
-    "researchgate_bio": "An image is not always the most robust route to inference. I study how optical measurements become reliable spatial information under limited sampling and noise, from designing the measurements to mapping them into space, with or without forming an image.\n\nI welcome research collaborations and internships that combine measurements and physical models to help machines learn and reason reliably, with applications in scientific discovery and embodied systems.",
-    "long_bio": "I am a PhD student at Xi'an Jiaotong University. An image is not always the most robust route to inference. I study how optical measurements become reliable spatial information under limited sampling and noise, from designing the measurements to mapping them into space, with or without forming an image. I now work on time-domain diffuse optical tomography for brain imaging, inferring 3D distributions of optical properties from photon time-of-flight measurements. My long-term aim is to help robots interpret the physical world from raw measurements and physical models.",
+    "researchgate_bio": "Physics for the instrument, learning for the scene. The image is optional. I model the instrument so that its patterns and noise are not mistaken for the scene, and train networks to read the scene, with or without an image.\n\nI welcome research collaborations and internships that combine measurements and physical models to help machines learn and reason reliably, with applications in scientific discovery and embodied systems.",
+    "long_bio": "I am a PhD student at Xi'an Jiaotong University. Physics for the instrument, learning for the scene. The image is optional. Every measurement is part scene, part instrument. I model the instrument so that its patterns and noise are not mistaken for the scene, and train networks to read the scene, with or without an image. In single-pixel sensing, physics alone recovers targets behind scattering glass, and learning straight from the measurements holds up in noise where the route through a reconstructed image falls behind.\n\nThe brain is the hardest case: photons return through the skull with arrival times shaped by both the tissue and the instrument. I now work on inferring the brain's 3D optical properties from those times, with time-domain diffuse optical tomography. My long-term aim is to help robots interpret the physical world the same way: from raw measurements and physical models.",
     "keywords": [
       "Computational Imaging",
       "Single-Pixel Imaging",
@@ -547,10 +546,10 @@
       "Optical Tomography",
       "Inverse Problems"
     ],
-    "orcid_bio": "I am a PhD student at Xi'an Jiaotong University. An image is not always the most robust route to inference. I study how optical measurements become reliable spatial information under limited sampling and noise, from designing the measurements to mapping them into space, with or without forming an image. I now work on time-domain diffuse optical tomography for brain imaging, inferring 3D distributions of optical properties from photon time-of-flight measurements. My long-term aim is to help robots interpret the physical world from raw measurements and physical models.\n\nI welcome research collaborations and internships that combine measurements and physical models to help machines learn and reason reliably, with applications in scientific discovery and embodied systems.",
-    "linkedin_about": "An image is not always the most robust route to inference.\n\nI am a PhD student at Xi'an Jiaotong University. I study how optical measurements become reliable spatial information under limited sampling and noise, from designing the measurements to mapping them into space, with or without forming an image. In single-pixel segmentation, my work shows that this mapping shapes robustness to noise: reconstructing an image first is most accurate on clean measurements, but inferring directly from the measurements overtakes it as detector noise grows, with all models trained on clean data.\n\nI now work on time-domain diffuse optical tomography for brain imaging, inferring 3D distributions of optical properties from photon time-of-flight measurements. My long-term aim is to help robots interpret the physical world from raw measurements and physical models.\n\nMy background includes electro-optic device modeling and optical-system integration. I develop open-source tools for research experiments and review for computational imaging and optics journals.\n\nI welcome research collaborations and internships that combine measurements and physical models to help machines learn and reason reliably, with applications in scientific discovery and embodied systems.",
-    "linkedin_about_zh": "先重建图像，未必是最稳健的推断路径。\n\n我是西安交通大学博士研究生。我研究在有限采样和测量噪声下，怎样从光学测量中得到可靠的空间信息：既包括测量本身的设计，也包括把测量映射到空间的方式——先重建图像，或直接推断。在单像素分割中，我的工作表明，这种映射方式左右着推断的抗噪能力：无噪声时先重建图像最准确，但随着探测器噪声增大，直接从测量推断会反超；比较中的模型均以无噪声数据训练。\n\n目前，我正开展面向脑部成像的时域漫射光学层析研究，从光子飞行时间测量中推断光学性质的三维分布。长期希望让机器人结合原始测量与物理模型，理解周围的物理世界。\n\n我也具备电光器件建模与光学系统集成经验，开发服务科研实验的开源工具，并担任计算成像与光学期刊审稿人。\n\n欢迎交流研究合作与科研实习机会，共同探索如何结合测量数据与物理模型，让机器更可靠地学习和推理，服务科学发现与具身智能。",
-    "linkedin_featured_lift": "How single-pixel measurements are mapped into space shapes noise robustness: reconstruction leads on clean data, but direct inference overtakes it as detector noise grows. Simulation results, with an optical-bench proof of concept.",
+    "orcid_bio": "I am a PhD student at Xi'an Jiaotong University. Physics for the instrument, learning for the scene. The image is optional. Every measurement is part scene, part instrument. I model the instrument so that its patterns and noise are not mistaken for the scene, and train networks to read the scene, with or without an image. In single-pixel sensing, physics alone recovers targets behind scattering glass, and learning straight from the measurements holds up in noise where the route through a reconstructed image falls behind.\n\nThe brain is the hardest case: photons return through the skull with arrival times shaped by both the tissue and the instrument. I now work on inferring the brain's 3D optical properties from those times, with time-domain diffuse optical tomography. My long-term aim is to help robots interpret the physical world the same way: from raw measurements and physical models.\n\nI welcome research collaborations and internships that combine measurements and physical models to help machines learn and reason reliably, with applications in scientific discovery and embodied systems.",
+    "linkedin_about": "Physics for the instrument, learning for the scene. The image is optional.\n\nI am a PhD student at Xi'an Jiaotong University. Every measurement is part scene, part instrument. I model the instrument so that its patterns and noise are not mistaken for the scene, and train networks to read the scene, with or without an image. In single-pixel sensing, physics alone recovers targets behind scattering glass, and learning straight from the measurements holds up in noise where the route through a reconstructed image falls behind. That reversal was measured in single-pixel segmentation: reconstructing first leads on clean measurements, direct inference leads once detector noise grows, with all models trained on clean data.\n\nThe brain is the hardest case: photons return through the skull with arrival times shaped by both the tissue and the instrument. I now work on inferring the brain's 3D optical properties from those times, with time-domain diffuse optical tomography. My long-term aim is to help robots interpret the physical world the same way: from raw measurements and physical models.\n\nMy background includes electro-optic device modeling and optical-system integration. I develop open-source tools for research experiments and review for computational imaging and optics journals.\n\nI welcome research collaborations and internships that combine measurements and physical models to help machines learn and reason reliably, with applications in scientific discovery and embodied systems.",
+    "linkedin_about_zh": "仪器归物理，场景归学习，成像并非必需。\n\n我是西安交通大学博士研究生。每个测量值里，既有场景，也有仪器。我为仪器建模，不让它的图案和噪声被当成场景；再训练网络看懂场景，不论是否先成像。在单像素感知里，只靠物理就能隔着散射介质找回目标；直接从测量学，在噪声里依然可靠。以单像素分割为例：无噪声时先重建图像更准，探测器噪声一大，直接从测量推断反超；比较中的模型都只用无噪声数据训练。\n\n大脑是最难的情形：光子穿过颅骨回来，到达时间里既有组织的响应，也有仪器自己的响应。目前我用时域漫射光学层析，从这些时间推断大脑的三维光学性质。长期希望帮助机器人也这样理解物理世界：从原始测量和物理模型出发。\n\n我也具备电光器件建模与光学系统集成经验，开发服务科研实验的开源工具，并担任计算成像与光学期刊审稿人。\n\n欢迎交流研究合作与科研实习机会，共同探索如何结合测量数据与物理模型，让机器更可靠地学习和推理，服务科学发现与具身智能。",
+    "linkedin_featured_lift": "Direct inference overtakes image reconstruction as detector noise grows. Simulation study with an optical-bench proof of concept.",
     "linkedin_featured_site_title": "Academic homepage",
     "linkedin_featured_lift_title": "The Lift Spectrum (2026)",
     "linkedin_featured_lift_url": "https://arxiv.org/abs/2607.22077v3",
@@ -604,15 +603,22 @@
   "additional_code_ids": [
     "STSF-TPLS",
     "Comparison-of-SPI-DLs",
+    "remote-gpu-trainer",
     "SHSI",
     "LDGI",
-    "TGIs-Entry",
-    "remote-gpu-trainer"
+    "TGIs-Entry"
   ],
   "news": [
     {
       "date": "2026-10",
       "text": "Joined the Department of Physics, Politecnico di Milano, as a visiting PhD student, supervised by Antonio Pifferi."
+    },
+    {
+      "date": "2026-08",
+      "text": "Published in IEEE Transactions on Image Processing: graph-regularized estimation for inverse problems in computational optical imaging.",
+      "link_text": "graph-regularized estimation",
+      "url": "https://doi.org/10.1109/TIP.2026.3726365",
+      "venue": "IEEE Transactions on Image Processing"
     },
     {
       "date": "2026-07",
@@ -624,25 +630,55 @@
       "date": "2026-07",
       "text": "Published in Nanophotonics: a review of optical phased arrays on photonic integrated circuit platforms.",
       "link_text": "review of optical phased arrays",
-      "url": "https://doi.org/10.1002/nap2.70182"
+      "url": "https://doi.org/10.1002/nap2.70182",
+      "venue": "Nanophotonics"
     },
     {
       "date": "2025-10",
       "text": "Published in Optics Express: Generalized sparse Hadamard single-pixel imaging.",
       "link_text": "Generalized sparse Hadamard single-pixel imaging",
-      "url": "https://doi.org/10.1364/OE.576533"
+      "url": "https://doi.org/10.1364/OE.576533",
+      "venue": "Optics Express"
+    },
+    {
+      "date": "2025-06",
+      "text": "Published in Measurement Science and Technology: fusing near-infrared single-photon LiDAR with a visible-light camera.",
+      "link_text": "fusing near-infrared single-photon LiDAR",
+      "url": "https://doi.org/10.1088/1361-6501/addddf",
+      "venue": "Measurement Science and Technology"
+    },
+    {
+      "date": "2025-05",
+      "text": "Published in Optics Communications: loop differential ghost imaging based on line patterns.",
+      "link_text": "loop differential ghost imaging",
+      "url": "https://doi.org/10.1016/j.optcom.2025.131589",
+      "venue": "Optics Communications"
+    },
+    {
+      "date": "2025-01",
+      "text": "Published in Optics and Lasers in Engineering: a single-electrode lithium niobate optical phased array for two-dimensional beam steering.",
+      "link_text": "lithium niobate optical phased array",
+      "url": "https://doi.org/10.1016/j.optlaseng.2024.108617",
+      "venue": "Optics and Lasers in Engineering"
+    },
+    {
+      "date": "2024-04",
+      "text": "Published in Applied Sciences: long-range imaging LiDAR with multiple denoising technologies.",
+      "link_text": "long-range imaging LiDAR",
+      "url": "https://doi.org/10.3390/app14083414",
+      "venue": "Applied Sciences"
     }
   ],
   "internship_technical": [
     {
       "label": "Open source",
-      "text": "remote-gpu-trainer, an agent skill for Claude Code and Codex that runs, verifies and delivers GPU experiments",
+      "text": "remote-gpu-trainer, an agent skill for Claude Code and Codex that runs and verifies GPU experiments",
       "url": "https://github.com/Hanyuyuan6/remote-gpu-trainer",
       "link_text": "remote-gpu-trainer"
     },
     {
       "label": "Tools & lab",
-      "text": "PyTorch, MATLAB, COMSOL; DMD/SLM illumination, single-pixel detection, optical alignment and system integration"
+      "text": "PyTorch, MATLAB, COMSOL; DMD/SLM illumination, single-pixel detection, optical system integration"
     },
     {
       "label": "Device modeling",

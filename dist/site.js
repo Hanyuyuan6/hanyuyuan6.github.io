@@ -23,25 +23,32 @@
       .catch(() => { /* Keep the counter hidden when statistics are unavailable. */ });
   }
 
-  const questions = [...document.querySelectorAll('[data-research-question]')];
-  const studies = [...document.querySelectorAll('.research-entry')];
-
-  function emphasize(question) {
-    const related = new Set((question?.dataset.relatedWorks || '').split(' ').filter(Boolean));
-    questions.forEach(link => {
-      if (link === question) link.setAttribute('aria-current', 'true');
-      else link.removeAttribute('aria-current');
-    });
-    studies.forEach(study => study.classList.toggle('is-related', related.has(study.id.replace('research-', ''))));
+  // Once the heading has scrolled away, the bar takes over the name.
+  const bar = document.querySelector('.site-header');
+  const heading = document.querySelector('h1');
+  if (bar && heading && 'IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => bar.classList.toggle('is-past', !entry.isIntersecting), {rootMargin: `-${bar.offsetHeight}px 0px 0px`}).observe(heading);
   }
 
-  questions.forEach(question => question.addEventListener('click', () => emphasize(question)));
-  window.addEventListener('hashchange', () => {
-    const active = questions.find(question => question.getAttribute('aria-current') === 'true');
-    if (active?.hash === location.hash) return;
-    emphasize(questions.find(question => question.hash === location.hash));
-  });
-  if (location.hash) emphasize(questions.find(question => question.hash === location.hash));
+  // Lists behind "More": a link into one opens it, printing opens all, and closing one from its
+  // far end returns the reader to the top of its section.
+  const lists = [...document.querySelectorAll('details.more')];
+  const reveal = () => {
+    const target = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    const list = target && target.closest('details.more');
+    if (!list || list.open) return;
+    list.open = true;
+    target.scrollIntoView();
+  };
+  window.addEventListener('hashchange', reveal);
+  reveal();
+  let folded = [];
+  window.addEventListener('beforeprint', () => { folded = lists.filter(list => !list.open); folded.forEach(list => { list.open = true; }); });
+  window.addEventListener('afterprint', () => folded.forEach(list => { list.open = false; }));
+  lists.forEach(list => list.querySelector('summary').addEventListener('click', () => {
+    const section = list.closest('section');
+    if (list.open && section.getBoundingClientRect().top < 0) section.scrollIntoView();
+  }));
 
   if (typeof HTMLDialogElement === 'undefined') return;
   let dialog;
@@ -71,17 +78,15 @@
     zoom.type = 'button';
     zoom.textContent = 'Zoom in';
     zoom.setAttribute('aria-pressed', 'false');
-    zoom.addEventListener('click', () => {
-      const enlarged = dialog.classList.toggle('is-zoomed');
-      zoom.textContent = enlarged ? 'Fit figure' : 'Zoom in';
-      zoom.setAttribute('aria-pressed', String(enlarged));
-      viewport.scrollTo(0, 0);
-    });
+    zoom.addEventListener('click', () => enlarge(!dialog.classList.contains('is-zoomed')));
     const close = document.createElement('button');
     close.type = 'button';
     close.textContent = 'Close ×';
+    close.autofocus = true;
     close.addEventListener('click', () => dialog.close());
     image = document.createElement('img');
+    image.addEventListener('click', event => enlarge(!dialog.classList.contains('is-zoomed'),
+      event.offsetX / image.clientWidth, event.offsetY / image.clientHeight));
     viewport = document.createElement('div');
     viewport.className = 'figure-dialog-view';
     viewport.tabIndex = 0;
@@ -91,12 +96,27 @@
     header.append(title, actions);
     dialog.append(header, viewport);
     dialog.addEventListener('close', () => previousFocus?.focus());
-    dialog.addEventListener('click', event => {
-      if (event.target !== dialog) return;
-      const box = dialog.getBoundingClientRect();
-      if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) dialog.close();
-    });
+    viewport.addEventListener('click', event => { if (event.target === viewport) dialog.close(); });
     document.body.append(dialog);
+  }
+
+  // x and y name the point of the figure that was clicked, so the enlarged view opens there.
+  function enlarge(on, x = 0, y = 0) {
+    dialog.classList.toggle('is-zoomed', on);
+    zoom.textContent = on ? 'Fit figure' : 'Zoom in';
+    zoom.setAttribute('aria-pressed', String(on));
+    viewport.scrollTo(x * viewport.scrollWidth - viewport.clientWidth / 2, y * viewport.scrollHeight - viewport.clientHeight / 2);
+  }
+
+  // The plate grows out of its place on the page, so it is plainly the same figure.
+  function grow(from, to, open) {
+    if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) { open(); return; }
+    from.style.viewTransitionName = 'figure';
+    document.startViewTransition(() => {
+      from.style.viewTransitionName = '';
+      to.style.viewTransitionName = 'figure';
+      open();
+    }).finished.catch(() => { /* a hidden tab skips the animation; the figure still opens */ }).finally(() => { to.style.viewTransitionName = ''; });
   }
 
   document.querySelectorAll('.figure-link').forEach(link => {
@@ -107,15 +127,21 @@
       event.preventDefault();
       if (!dialog) createFigureDialog();
       previousFocus = link;
-      title.textContent = 'Complete paper figure';
+      title.textContent = link.getAttribute('aria-label').replace(/^Open /, '').replace(/ at full size$/, '');
       image.alt = preview.alt;
-      image.src = link.href;
-      original.href = link.href;
-      dialog.classList.remove('is-zoomed');
-      zoom.textContent = 'Zoom in';
-      zoom.setAttribute('aria-pressed', 'false');
-      dialog.showModal();
-      viewport.scrollTo(0, 0);
+      image.style.setProperty('--ar', preview.getAttribute('width') / preview.getAttribute('height'));
+      image.style.removeProperty('--full');
+      // The preview is already loaded, so the view is never blank; the original replaces it once decoded.
+      image.src = preview.currentSrc || link.href;
+      const full = new Image();
+      full.src = original.href = link.href;
+      full.decode().then(() => {
+        if (original.href !== full.src) return;
+        image.style.setProperty('--full', `${full.naturalWidth}px`);
+        image.src = full.src;
+      }, () => {});
+      enlarge(false);
+      grow(link, viewport, () => dialog.showModal());
     });
   });
 })();

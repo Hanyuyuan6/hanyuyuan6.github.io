@@ -28,11 +28,14 @@ MEASURE = r"""
 () => {
   const main = document.querySelector('main') || document.body;
   const visible = el => { const r = el.getBoundingClientRect(); const s = getComputedStyle(el);
-    const folded = el.closest('details:not([open])') && el.tagName !== 'SUMMARY';
+    // A summary shows while its own details is closed, but not when that details sits inside another closed one.
+    const host = el.tagName === 'SUMMARY' ? el.parentElement.parentElement : el;
+    const folded = host.closest('details:not([open])');
     return !folded && r.width > 0 && r.height > 0 && s.visibility !== 'hidden' && s.display !== 'none'; };
   // Text and image leaves only: list items and figures carry padding that is
   // itself the spacing being measured.
-  const leaves = [...main.querySelectorAll('h1,h2,h3,h4,p,img,pre,time,summary')].filter(visible);
+  // The question label above a finding belongs to that heading, so the gap is measured to the entry before it.
+  const leaves = [...main.querySelectorAll('h1,h2,h3,h4,p:not(.work-question),img,pre,time,summary')].filter(visible);
   const gaps = [];
   for (const h of main.querySelectorAll('h2,h3,h4')) {
     if (!visible(h)) continue;
@@ -123,18 +126,15 @@ def main() -> int:
                 if expanded > 0:
                     failures.append(f'{tag}: horizontal overflow of {expanded} px with all details expanded')
                 if name == 'index.html':
-                    # A complete preview must remain compact; the click opens the original.
+                    # The figure is the evidence, so it may fill the column, but it must be seen whole on one screen.
                     for box in page.locator('.research-figure').evaluate_all('(els) => els.map(el => ({width:el.getBoundingClientRect().width,height:el.getBoundingClientRect().height}))'):
-                        if box['width'] > 280 or box['height'] > 180:
-                            failures.append(f'{tag}: oversized research preview: {box}')
+                        if box['width'] > 1120 or box['height'] > height:
+                            failures.append(f'{tag}: research figure does not fit one screen: {box}')
                     page.locator('.figure-link').first.click()
                     page.locator('dialog[open] img').wait_for(state='visible')
                     page.keyboard.press('Escape')
                     if page.locator('dialog[open]').count():
                         failures.append(f'{tag}: Escape did not close the complete-figure dialog')
-                    page.locator('[data-research-question="design"]').click()
-                    if not page.locator('#research-shsi').evaluate("el => el.classList.contains('is-related')"):
-                        failures.append(f'{tag}: research question navigation did not emphasize the related paper')
                 if name == 'research/lift.html':
                     # Enumerate all 12 filter combinations, including the no-filter state.
                     expected = json.loads((ROOT / 'profile.json').read_text(encoding='utf-8'))['projects'][0]['condition_comparison']['rows']

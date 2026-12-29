@@ -6,13 +6,13 @@
       "label": "Royal — deep purple with an antique-gold accent on white (current)",
       "bg": "#ffffff",
       "ink": "#1b1724",
-      "muted": "#5a5466",
-      "link": "#4a2a80",
-      "hover": "#2e1a57",
-      "line": "#e6e3ec",
-      "tint": "#f3f1f7",
-      "wash": "#f8f7fa",
-      "accent": "#a3874a"
+      "muted": "#6b6675",
+      "link": "#5a2ca6",
+      "hover": "#3d1b78",
+      "line": "#dcd9e3",
+      "tint": "#ece9f2",
+      "wash": "#f5f4f8",
+      "accent": "#8a6a1c"
     },
     "harbor": {
       "label": "Harbor — calm navy",
@@ -87,15 +87,15 @@
       "accent": "#f0c674"
     },
     "midnight": {
-      "label": "Midnight — automatic dark mode, lavender links with a champagne-gold hover",
-      "bg": "#121018",
-      "ink": "#ebe6f5",
-      "muted": "#a49db6",
+      "label": "Midnight — automatic dark mode, lavender links and champagne gold on near-black",
+      "bg": "#0d0b12",
+      "ink": "#f4f1fa",
+      "muted": "#a39db1",
       "link": "#c4b5fd",
-      "hover": "#d9bf7a",
-      "line": "#2a2438",
-      "tint": "#211a2f",
-      "wash": "#1a1623",
+      "hover": "#ded5ff",
+      "line": "#322c40",
+      "tint": "#211d2c",
+      "wash": "#17141f",
       "accent": "#d9bf7a"
     }
   },

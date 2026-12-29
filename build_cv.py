@@ -57,12 +57,11 @@ LINK_COLOR = ''  # set from theme.json in build()
 
 
 def cv_palette() -> dict[str, str]:
-    """The website's selected theme.json palette, on white paper for print: headings take the link
-    colour, rules a light tint of the accent (45% accent, 55% paper)."""
+    """The website's selected theme.json palette, on white paper for print: links take the
+    accent; everything else is ink or grey."""
     theme = json.loads((HERE / 'theme.json').read_text(encoding='utf-8'))
     colours = theme['palettes'][theme['selected']]
-    rule = '#' + ''.join(f'{round(int(colours["accent"][i:i + 2], 16) * 0.45 + 255 * 0.55):02x}' for i in (1, 3, 5))
-    return {'paper': '#ffffff', 'ink': colours['ink'], 'muted': colours['muted'], 'accent': colours['link'], 'rule': rule, 'link': colours['link']}
+    return {'paper': '#ffffff', 'ink': colours['ink'], 'muted': colours['muted'], 'wash': colours['wash'], 'link': colours['link']}
 
 
 def sha256(path: Path) -> str:
@@ -77,6 +76,25 @@ def clean_text(value: Any) -> str:
 def sep(zh: bool) -> str:
     """A compact middle dot; CJK faces draw U+00B7 full-width, so use the Latin face."""
     return '<font name="CVSans"> \u00b7 </font>' if zh else ' \u00b7 '
+
+
+LATIN = re.compile(r'[!-~\u2013\u00d7](?:[ -~\u2013\u00d7]*[!-~\u2013\u00d7])?')
+
+
+def latin_runs(markup: str) -> str:
+    """Set Latin letters and digits inside a Chinese paragraph in the face the publication list uses."""
+    out, bold, inside = [], 0, 0
+    for part in re.split(r'(<[^>]+>)', markup):
+        if part.startswith('<'):
+            bold += (part == '<b>') - (part == '</b>')
+            inside += part.startswith('<font') - (part == '</font>')
+            out.append(part)
+        elif inside:
+            out.append(part)
+        else:
+            face = 'CVSansBold' if bold else 'CVSans'
+            out.append(LATIN.sub(lambda run: f'<font name="{face}">{run[0]}</font>', part))
+    return ''.join(out)
 
 
 def esc(value: Any) -> str:
@@ -268,7 +286,7 @@ def project_blocks(profile: dict[str, Any], cfg: dict[str, Any], variant: dict[s
             p.update(cfg['zh']['projects'][pid])
             p['period'] = chinese_period(projects[pid]['period'])
         paper = publications[p['publication_id']] if p.get('publication_id') else None
-        title = link(p['title'], publication_url(paper)) if paper else esc(p['title'])
+        title = esc(p['title'])  # the Paper link sits right below, as on the website
         # Only a preprint needs a status label; a journal name already says
         # "published", so a "Published" badge would be noise.
         out.append(Block('project', f'<b>{title}</b>', f'projects.{pid}', meta={'right': p['status'] if paper and is_preprint(paper) else ''}))
@@ -359,11 +377,14 @@ def background_blocks(profile: dict[str, Any], cfg: dict[str, Any], zh: bool, co
     return blocks
 
 
-def compact_education(profile: dict[str, Any], cfg: dict[str, Any], zh: bool) -> list[Block]:
+def compact_education(profile: dict[str, Any], cfg: dict[str, Any], zh: bool, internship: bool) -> list[Block]:
     out = []
     for i, row in enumerate(translated_education(profile, cfg, zh)):
         title = f"<b>{esc(row['institution'])}</b>{sep(zh)}{esc(row['degree'])}"
-        out.append(Block('entry', title, f'education[{i}]', meta={'right': row['display_dates']}))
+        dates = row['display_dates']
+        if internship and row.get('expected'):
+            dates += f" · 预计 {row['expected']} 年毕业" if zh else f" (expected {row['expected']})"
+        out.append(Block('entry', title, f'education[{i}]', meta={'right': dates}))
         detail = esc(row['field'])
         if row.get('advisor'):
             detail += sep(zh) + (f"导师：{esc(row['advisor'])}" if zh else f"Advisor: {esc(row['advisor'])}")
@@ -386,7 +407,7 @@ def model(profile: dict[str, Any], cfg: dict[str, Any], variant: dict[str, Any])
     summary = cfg['zh'][summary_key] if zh else profile['narrative']['internship_summary' if compact else 'resume_summary']
     page1 = [Block('body', esc(summary), 'narrative.internship_summary' if compact else 'narrative.resume_summary', gap=5)]
     page1.append(Block('section', '教育与科研经历' if zh else 'Education & Research Appointments'))
-    page1 += compact_education(profile, cfg, zh)
+    page1 += compact_education(profile, cfg, zh, compact)
     page1.append(Block('section', '代表性研究' if zh else 'Selected Research'))
     page1 += project_blocks(profile, cfg, variant)
     page1.append(Block('section', '当前研究' if zh else 'Current Research'))
@@ -498,8 +519,32 @@ class CVTemplate:
         settings.update(updates)
         return ParagraphStyle(kind, **settings)
 
+    def runs(self, text: str, font: str) -> list[tuple[str, str]]:
+        """(font, text) runs of one line drawn straight on the canvas: Latin in Noto Sans on the Chinese CVs."""
+        if not self.zh:
+            return [(font, text)]
+        latin = 'CVSansBold' if font == 'CVChineseBold' else 'CVSans'
+        pieces, at = [], 0
+        for run in LATIN.finditer(text):
+            pieces += [(font, text[at:run.start()]), (latin, run[0])]
+            at = run.end()
+        return [piece for piece in pieces + [(font, text[at:])] if piece[1]]
+
+    def line_width(self, text: str, font: str, size: float) -> float:
+        return sum(pdfmetrics.stringWidth(piece, face, size) for face, piece in self.runs(text, font))
+
+    def draw_line(self, x: float, y: float, text: str, font: str, size: float, right: bool = False) -> None:
+        x -= self.line_width(text, font, size) if right else 0
+        for face, piece in self.runs(text, font):
+            self.c.setFont(face, size)
+            self.c.drawString(x, y, piece)
+            x += pdfmetrics.stringWidth(piece, face, size)
+
+    def markup(self, text: str, kind: str) -> str:
+        return latin_runs(text) if self.zh and kind != 'publication' else text
+
     def paragraph(self, text: str, kind: str, width: float = WIDTH, x: float = LEFT) -> float:
-        p = Paragraph(text, self.style(kind))
+        p = Paragraph(self.markup(text, kind), self.style(kind))
         _, height = p.wrap(width, PAGE_H)
         if self.y - height < BOTTOM:
             raise ValueError(f'{self.variant["id"]} page overflow at {strip_markup(text)[:100]!r}; y={self.y:.1f}, height={height:.1f}')
@@ -512,7 +557,7 @@ class CVTemplate:
         style, dot = self.style('detail'), sep(self.zh)
 
         def one_line(parts: list[str]) -> bool:  # set it as the renderer would, mixed fonts included
-            trial = Paragraph(dot.join(parts), style)
+            trial = Paragraph(self.markup(dot.join(parts), 'detail'), style)
             trial.wrap(measure, 10_000)
             return len(trial.blPara.lines) <= 1
 
@@ -544,13 +589,12 @@ class CVTemplate:
         if number == 1:
             name_size, field_size = 24, 10.2
             name_baseline = PAGE_H - 68
-            c.setFont(self.title_font, name_size)
             c.setFillColor(self.palette['ink'])
             name = p['name_zh'] + '  /  ' + p['name'] if self.zh else p['name']
-            c.drawString(LEFT, name_baseline, name)
+            self.draw_line(LEFT, name_baseline, name, self.title_font, name_size)
             # Place the next line from font bounds, leaving 9 pt of clear space.
             # A fixed 13 pt baseline step overlapped a 32 pt name's descenders.
-            name_bottom = name_baseline + pdfmetrics.getDescent(self.title_font, name_size)
+            name_bottom = name_baseline + min(pdfmetrics.getDescent(face, name_size) for face, _ in self.runs(name, self.title_font))
             field_top_offset = field_size + pdfmetrics.getDescent(self.font, field_size)
             self.y = name_bottom - 9 - field_top_offset
             c.setFont(self.font, field_size)
@@ -571,16 +615,12 @@ class CVTemplate:
             if self.zh and self.y > self.photo_box[1] - 3:
                 raise ValueError(f"{self.variant['id']}: the first full-width block would start beside the photo")
         else:
-            c.setFont(self.title_font, 17)
             c.setFillColor(self.palette['ink'])
-            c.drawString(LEFT, PAGE_H - 53, p['name_zh'] + ' / ' + p['name'] if self.zh else p['name'])
+            self.draw_line(LEFT, PAGE_H - 53, p['name_zh'] + ' / ' + p['name'] if self.zh else p['name'], self.title_font, 17)
             c.setFont(self.font, 8)
             c.setFillColor(self.palette['muted'])
             c.drawRightString(PAGE_W - RIGHT, PAGE_H - 52, self.variant['label'])
             self.y = PAGE_H - 76
-        c.setStrokeColor(self.palette['rule'])
-        c.setLineWidth(0.5)
-        c.line(LEFT, 38, PAGE_W - RIGHT, 38)
         c.setFillColor(self.palette['muted'])
         c.setFont(self.font, 7.3)
         updated = datetime.strptime(self.profile['updated'], '%Y-%m-%d')
@@ -588,8 +628,8 @@ class CVTemplate:
             footer_label = f"{self.variant['label']}　{updated.year} 年 {updated.month} 月"
         else:
             footer_label = self.variant['label'] + ' · ' + updated.strftime('%b %Y')
-        c.drawString(LEFT, 25, footer_label)
-        c.drawRightString(PAGE_W - RIGHT, 25, f'{number} / {total}')
+        self.draw_line(LEFT, 25, footer_label, self.font, 7.3)
+        self.draw_line(PAGE_W - RIGHT, 25, f'{number} / {total}', self.font, 7.3, right=True)
 
     def draw_block(self, block: Block, page: int) -> None:
         start = self.y
@@ -597,18 +637,14 @@ class CVTemplate:
             self.y -= block.gap
             return
         if block.kind == 'section':
-            # Headings sit above the body size in the accent colour (cf. Finn,
-            # RenderCV); 9 pt capitals read as smaller than the text they head.
-            size = 11.2 if self.zh else 10.6
+            # The website's roles: ink states, grey qualifies, the accent is a link. Space and
+            # size set a heading apart, not colour or a rule.
+            size = 12.6 if self.zh else 12.2
             self.y -= 10 if self.compact else 11
             c = self.c
-            c.setFillColor(self.palette['accent'])
+            c.setFillColor(self.palette['ink'])
             c.setFont(self.bold, size)
             c.drawString(LEFT, self.y - 10, block.text)
-            c.setStrokeColor(self.palette['rule'])
-            c.setLineWidth(0.6)
-            textw = pdfmetrics.stringWidth(block.text, self.bold, size)
-            c.line(LEFT + textw + 10, self.y - 6.5, PAGE_W - RIGHT, self.y - 6.5)
             self.y -= 21 if self.compact else 23
         elif block.kind == 'subsection':
             self.y -= 2
@@ -619,22 +655,21 @@ class CVTemplate:
             # that reserved lane; all extracted text remains in reading order.
             right = clean_text(block.meta.get('right', ''))
             rsize = self.body_size - 1.0
-            rightwidth = pdfmetrics.stringWidth(right, self.font, rsize)
+            rightwidth = self.line_width(right, self.font, rsize)
             reserve = rightwidth + 14 if right else 0
             self.paragraph(block.text, block.kind, width=WIDTH - reserve)
             if right:
-                self.c.setFont(self.font, rsize)
                 self.c.setFillColor(self.palette['muted'])
-                self.c.drawRightString(PAGE_W - RIGHT, start - self.leading + 3, right)
+                self.draw_line(PAGE_W - RIGHT, start - self.leading + 3, right, self.font, rsize, right=True)
             self.y -= 2
         elif block.kind == 'bullet':
-            self.c.setFillColor(self.palette['accent'])
+            self.c.setFillColor(self.palette['muted'])
             self.c.circle(LEFT + 2.1, self.y - 6, 1.1, stroke=0, fill=1)
             self.paragraph(block.text, 'body', width=WIDTH - 12, x=LEFT + 12)
             self.y -= block.gap
         elif block.kind == 'publication' and block.meta.get('number'):
-            self.c.setFillColor(self.palette['accent'])
-            self.c.setFont('CVSansBold', self.variant['publication_size'] - 0.5)
+            self.c.setFillColor(self.palette['muted'])
+            self.c.setFont('CVSans', self.variant['publication_size'] - 0.5)
             self.c.drawString(LEFT, self.y - self.variant['publication_leading'] + 3, f'{block.meta["number"]:02d}')
             self.paragraph(block.text, 'publication', width=WIDTH - 23, x=LEFT + 23)
             self.y -= block.gap
@@ -655,21 +690,24 @@ class CVTemplate:
         return {'page_count': len(pages), 'lowest_content_y': min(p['bottom'] for p in self.positions), 'positions': self.positions}
 
 
+CARD_LINES = {'Research Internship Résumé': ['Research Internship', 'Résumé']}  # one line would shrink it below the thumbnail's reach
+
+
 def card_path(html_path: Path) -> Path:
     return html_path.with_name(html_path.stem + '-card.png')
 
 
-def card_spec(profile: dict[str, Any], variant: dict[str, Any]) -> tuple[str, str, str, dict[str, str]]:
-    """Title, subtitle, footer and palette of the CV's link-preview card (the homepage card's template)."""
+def card_spec(profile: dict[str, Any], variant: dict[str, Any]) -> tuple[str, list[str], str, dict[str, str]]:
+    """Name, statement, footer and palette of the CV's link-preview card (the homepage card's template)."""
     person, theme = profile['person'], load_theme(HERE)
-    length = {1: 'One-page PDF', 2: 'Two-page PDF'}[variant['pages']]
+    length = {1: 'PDF, 1 page', 2: 'PDF, 2 pages'}[variant['pages']]
     footer = f"{person['position']} · {person['institution']}   ·   {length}".replace("'", '’')
-    return person['name'], variant['label'], footer, theme['palettes'][theme['selected']]
+    return person['name'], CARD_LINES.get(variant['label'], [variant['label']]), footer, theme['palettes'][theme['selected']]
 
 
 def write_card(profile: dict[str, Any], variant: dict[str, Any], html_path: Path) -> None:
-    title, subtitle, footer, palette = card_spec(profile, variant)
-    text_card(card_path(html_path), title, subtitle, footer, HERE, palette)
+    title, lines, footer, palette = card_spec(profile, variant)
+    text_card(card_path(html_path), title, lines, footer, HERE, palette)
 
 
 def render_html(profile: dict[str, Any], config: dict[str, Any], variant: dict[str, Any], pages: list[list[Block]], path: Path, source_fingerprint: str) -> None:
@@ -708,7 +746,7 @@ def render_html(profile: dict[str, Any], config: dict[str, Any], variant: dict[s
         header = f'<header><p class="document-label">{esc(variant["label"])}</p><h1>{esc(display_name)}</h1><p class="field">{esc(fieldname)}</p><p class="contact">{links}</p></header>' if page_no == 1 else f'<header class="continued"><p>{esc(display_name)}</p><span>{esc(variant["label"])}</span></header>'
         bodies.append(f'<section class="page" aria-label="Page {page_no}">{header}<main>{"".join(elements)}</main><footer><span>{esc(variant["label"])} · {esc(profile["updated"])}</span><span>{page_no} / {len(pages)}</span></footer></section>')
     palette = config['palette']
-    css = f'''*{{box-sizing:border-box}}:root{{--paper:{palette['paper']};--ink:{palette['ink']};--muted:{palette['muted']};--accent:{palette['accent']};--rule:{palette['rule']};--link:{palette.get('link', palette['accent'])}}}body{{margin:0;padding:32px 20px;background:#edf0f3;color:var(--ink);font-family:"Noto Sans","Helvetica Neue",Arial,"PingFang SC","Heiti SC",sans-serif;font-size:13px;line-height:1.52}}a{{color:var(--link);text-decoration:none}}a:hover{{color:var(--link);text-decoration:underline}}.document-actions{{display:flex;align-items:center;justify-content:space-between;gap:16px;max-width:794px;margin:0 auto 12px;font-size:13px;font-weight:600;line-height:1.4}}.document-actions a{{display:inline-flex;align-items:center;min-height:44px}}.page{{position:relative;max-width:794px;min-height:1123px;margin:0 auto 28px;padding:51px 59px 75px;background:var(--paper);box-shadow:0 8px 35px #25282416}}h1{{font-family:inherit;font-size:37px;line-height:1.18;margin:0 0 14px;font-weight:700;letter-spacing:-.5px}}.document-label{{float:right;margin:9px 0;font-size:10px;letter-spacing:1.4px;text-transform:uppercase;color:var(--muted)}}.field{{color:var(--accent);font-size:13.5px;margin:0 0 12px}}.contact{{color:var(--muted);font-size:10.5px;line-height:1.7;max-width:100%;overflow-wrap:anywhere;margin:0 0 21px}}h2{{display:flex;align-items:center;gap:16px;font-size:11.7px;letter-spacing:1.35px;line-height:1.3;color:var(--accent);margin:20px 0 11px;font-weight:700}}h2:after{{content:"";height:1px;background:var(--rule);flex:1}}h3{{font-size:11px;color:var(--muted);font-weight:600;margin:5px 0 11px}}p{{margin:0 0 4px}}.entry,.project{{display:flex;justify-content:space-between;gap:15px;font-size:13px;align-items:baseline;margin-top:4px}}.right{{font-size:11px;white-space:nowrap;color:var(--muted);font-weight:400}}.detail{{font-size:11.5px;color:var(--muted);margin-bottom:8px}}.bullet{{display:flex;gap:9px;margin-left:0;margin-bottom:4px}}.bullet>span:first-child{{color:var(--accent);flex:0 0 7px}}.publication{{display:flex;gap:14px;font-size:12px;line-height:1.5;margin-bottom:13px}}.publication i{{font-style:italic}}.pub-number{{color:var(--accent);font-size:11px;flex:0 0 17px;padding-top:2px}}.body{{margin-bottom:5px}}.continued{{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:20px}}.continued:before{{position:absolute;top:51px}}.continued p{{font-size:23px;font-weight:600}}.continued>span{{font-size:10.5px;color:var(--muted)}}footer{{position:absolute;bottom:28px;left:59px;right:59px;border-top:1px solid var(--rule);padding-top:12px;display:flex;justify-content:space-between;font-size:9.5px;color:var(--muted)}}.internship .page{{font-size:12.7px}}.internship h2{{margin-top:16px;margin-bottom:9px}}.internship .publication{{font-size:11.2px;margin-bottom:6px}}.internship .detail{{margin-bottom:5px}}html[lang="zh-CN"] body{{line-height:1.65}}html[lang="zh-CN"] h1{{font-family:"Heiti SC","PingFang SC",sans-serif;letter-spacing:0}}@media(max-width:700px){{body{{padding:12px 8px;font-size:16px;line-height:1.6}}.page{{min-height:0;padding:30px 22px 80px}}.internship .page{{font-size:16px}}h1{{font-size:35px}}.document-label{{float:none;font-size:12px;margin:0 0 10px}}header:before{{margin-top:-10px}}.field{{font-size:15px}}.contact{{font-size:13px}}.entry,.project{{display:block;font-size:16px}}.detail,.internship .detail{{font-size:14px;line-height:1.55}}.publication,.internship .publication{{font-size:14px;line-height:1.55}}.bullet>span:last-child,.publication>span:last-child{{min-width:0;overflow-wrap:anywhere}}.right{{display:block;margin-top:3px;font-size:13px}}h2{{font-size:14px;letter-spacing:.7px}}h3{{font-size:14px}}footer{{left:22px;right:22px}}}}@media print{{.document-actions{{display:none}}body{{padding:0;background:white}}.page{{box-shadow:none;margin:0;max-width:none;width:210mm;height:297mm;min-height:297mm;break-after:page;padding:13.5mm 15.6mm 20mm}}.page:last-child{{break-after:auto}}a{{text-decoration:none}}@page{{size:A4;margin:0}}}}'''
+    css = f'''*{{box-sizing:border-box}}:root{{--paper:{palette['paper']};--ink:{palette['ink']};--muted:{palette['muted']};--wash:{palette['wash']};--link:{palette['link']}}}body{{margin:0;padding:32px 20px;background:var(--wash);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased;font-size:13px;line-height:1.52}}a{{color:var(--link);text-decoration:none}}a:hover{{color:var(--link);text-decoration:underline}}.document-actions{{display:flex;align-items:center;justify-content:space-between;gap:16px;max-width:794px;margin:0 auto 12px;font-size:13px;font-weight:600;line-height:1.4}}.document-actions a{{display:inline-flex;align-items:center;min-height:44px}}.page{{position:relative;max-width:794px;min-height:1123px;margin:0 auto 28px;padding:51px 59px 75px;background:var(--paper);border-radius:24px}}h1{{font-family:inherit;font-size:37px;line-height:1.18;margin:0 0 14px;font-weight:600;letter-spacing:-.024em}}.document-label{{float:right;margin:14px 0;font-size:12px;color:var(--muted)}}.field{{font-size:14px;margin:0 0 12px}}.contact{{color:var(--muted);font-size:10.5px;line-height:1.7;max-width:100%;overflow-wrap:anywhere;margin:0 0 21px}}h2{{font-size:17px;letter-spacing:-.01em;line-height:1.25;margin:26px 0 9px;font-weight:600}}h3{{font-size:11px;color:var(--muted);font-weight:600;margin:5px 0 11px}}p{{margin:0 0 4px}}.entry,.project{{display:flex;justify-content:space-between;gap:15px;font-size:13px;align-items:baseline;margin-top:4px}}.right{{font-size:11px;white-space:nowrap;color:var(--muted);font-weight:400}}.detail{{font-size:11.5px;color:var(--muted);margin-bottom:8px}}.bullet{{display:flex;gap:9px;margin-left:0;margin-bottom:4px}}.bullet>span:first-child{{color:var(--muted);flex:0 0 7px}}.publication{{display:flex;gap:14px;font-size:12px;line-height:1.5;margin-bottom:13px}}.publication i{{font-style:italic}}.pub-number{{color:var(--muted);font-size:11px;flex:0 0 17px;padding-top:2px}}.body{{margin-bottom:5px}}.continued{{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:20px}}.continued:before{{position:absolute;top:51px}}.continued p{{font-size:23px;font-weight:600}}.continued>span{{font-size:10.5px;color:var(--muted)}}footer{{position:absolute;bottom:28px;left:59px;right:59px;display:flex;justify-content:space-between;font-size:9.5px;color:var(--muted)}}.internship .page{{font-size:12.7px}}.internship h2{{margin-top:20px;margin-bottom:7px}}.internship .publication{{font-size:11.2px;margin-bottom:6px}}.internship .detail{{margin-bottom:5px}}html[lang="zh-CN"] body{{line-height:1.65}}html[lang="zh-CN"] h1{{letter-spacing:0}}@media(max-width:700px){{body{{padding:12px 8px;font-size:16px;line-height:1.6}}.page{{min-height:0;padding:30px 22px 80px}}.internship .page{{font-size:16px}}h1{{font-size:35px}}.document-label{{float:none;font-size:12px;margin:0 0 10px}}header:before{{margin-top:-10px}}.field{{font-size:15px}}.contact{{font-size:13px}}.entry,.project{{display:block;font-size:16px}}.detail,.internship .detail{{font-size:14px;line-height:1.55}}.publication,.internship .publication{{font-size:14px;line-height:1.55}}.bullet>span:last-child,.publication>span:last-child{{min-width:0;overflow-wrap:anywhere}}.right{{display:block;margin-top:3px;font-size:13px}}h2{{font-size:21px}}h3{{font-size:14px}}footer{{left:22px;right:22px}}}}@media print{{.document-actions{{display:none}}body{{padding:0;background:white}}.page{{box-shadow:none;margin:0;max-width:none;width:210mm;height:297mm;min-height:297mm;break-after:page;padding:13.5mm 15.6mm 20mm}}.page:last-child{{break-after:auto}}a{{text-decoration:none}}@page{{size:A4;margin:0}}}}'''
     title = person['name'] + ' | ' + variant['label']
     body_class = variant['id'] + (' internship' if variant['compact'] and variant['id'] != 'internship' else '')
     # Public HTML CVs sit in dist/cv/ and show the site's mark in the browser tab.
@@ -731,7 +769,7 @@ def wrapped_lines(template: 'CVTemplate', block: Block) -> list[str]:
     """The lines ReportLab will set for a text block, at the width the renderer uses."""
     width = {'bullet': WIDTH - 12, 'publication': WIDTH - 23}.get(block.kind, WIDTH)
     style = template.style('body' if block.kind == 'bullet' else block.kind)
-    paragraph = Paragraph(block.text, style)
+    paragraph = Paragraph(template.markup(block.text, block.kind), style)
     paragraph.wrap(width, PAGE_H)
     lines = []
     for line in paragraph.blPara.lines:

@@ -232,12 +232,13 @@ def validate(root):
     # Platform texts are compositions of the narrative, so a hand edit to one of them is drift.
     copy, narrative, person = profile['platform_copy'], profile['narrative'], profile['person']
     identity = f"I am a {person['position']} at {person['institution']}."
-    opening = narrative['bio'].split('. ', 1)[0] + '.'
-    require(narrative['short_bio'] == narrative['hero'] + ' ' + opening and narrative['hero'] not in narrative['bio'], 'Standalone short bio carries the hero and shared opening; homepage bio does not repeat the hero')
+    principle, current = narrative['bio'].split('\n\n')  # the principle and its evidence; the current work and the aim
+    hero_line, _, shared = narrative['short_bio'].partition(narrative['hero'] + ' ')
+    require(not hero_line and shared and shared in principle and narrative['hero'] not in narrative['bio'], 'Standalone short bio is the hero and one sentence of the biography; homepage bio does not repeat the hero')
     require(copy['researchgate_bio'] == narrative['short_bio'] + '\n\n' + narrative['welcome'] and len(copy['researchgate_bio']) <= 500, 'ResearchGate shares the complete short bio and collaboration invitation within its 500-character limit')
     require(copy['long_bio'] == f"{identity} {narrative['hero']} {narrative['bio']}" and copy['orcid_bio'] == copy['long_bio'] + '\n\n' + narrative['welcome'], 'ORCID biography shares the identity, hero, biography and collaboration invitation')
     about = copy['linkedin_about'].split('\n\n')  # insight, identity and evidence, current work and aim, background, welcome
-    require(len(about) == 5 and all(part.strip() for part in about) and about[0] == narrative['hero'] and about[1].startswith(f"{identity} {opening} ") and 'single-pixel segmentation' in about[1] and 'trained on clean data' in about[1] and narrative['bio'] == f"{opening} {about[2]}" and about[4] == narrative['welcome'], 'LinkedIn leads with the shared insight, retains the identity and evidence conditions, and shares the current direction and invitation')
+    require(len(about) == 5 and all(part.strip() for part in about) and about[0] == narrative['hero'] and about[1].startswith(f"{identity} {principle}") and 'single-pixel segmentation' in about[1] and 'trained on clean data' in about[1] and about[2] == current and about[4] == narrative['welcome'], 'LinkedIn leads with the shared insight, retains the identity and evidence conditions, and shares the current direction and invitation')
     require(copy['github_bio'].startswith(narrative['hero']) and copy['linkedin_headline'].startswith(f"{person['position']} at {person['institution']}"), 'GitHub bio carries the hero line; LinkedIn headline opens with the PhD identity')
     # Identity lines name the PhD only; the visit is listed under Education.
     visit, visit_zh = profile['appointments'][0], json.loads((root / 'cv-variants.json').read_text(encoding='utf-8'))['zh']['appointment']
@@ -294,7 +295,8 @@ def validate(root):
         home_plain = re.sub(r'<[^>]+>', '', home_text)
         contact_block = home_text[home_text.find('id="contact"'):home_text.find('</main>')]
         require(home_text.count(escape(narrative['welcome'], quote=True)) == 1 and escape(narrative['welcome'], quote=True) in contact_block, 'Contact presents the canonical collaboration invitation once')
-        require(escape(profile['narrative']['bio'], quote=True) in home_text, 'Homepage contains approved research biography')
+        shown_bio = '\n\n'.join(re.findall(r'<p class="bio">(.*?)</p>', home_text, re.S))
+        require(shown_bio == escape(profile['narrative']['bio'], quote=True), 'Homepage contains the whole approved research biography')
         description = profile['narrative'].get('meta_description', '')
         require(50 <= len(description) <= 160 and f'name="description" content="{escape(description, quote=True)}"' in home_text, 'Search description is present and fits a result snippet')
         metas = {a.get('property') or a.get('name'): a.get('content', '') for t, a in home.tags if t == 'meta'}
@@ -327,6 +329,7 @@ def validate(root):
         for name, colours in theme['palettes'].items():
             require(all(contrast(colours[key], colours['bg']) >= 4.5 for key in ('ink', 'muted', 'link', 'hover')) and all(contrast(colours[key], colours['tint']) >= 4.5 for key in ('ink', 'muted', 'link')), f'Palette {name} passes WCAG AA for text on its background and highlight')
             require(contrast(colours['accent'], colours['bg']) >= 3, f'Palette {name} accent marks reach 3:1 against the background (WCAG non-text contrast)')
+            require(name not in (theme['selected'], theme.get('dark')) or contrast(colours['accent'], colours['bg']) >= 4.5, f'Palette {name} accent reaches 4.5:1 while it sets text (WCAG AA)')
         stylesheet = (root / 'dist' / 'style.css').read_text(encoding='utf-8')
         require(all(f'--{key}: {value};' in stylesheet.split('@media', 1)[0] for key, value in palette.items() if key != 'label'), 'Deployed CSS carries the selected theme.json palette')
         require(not theme.get('dark') or all(f'--{key}: {value};' in stylesheet for key, value in theme['palettes'][theme['dark']].items() if key != 'label'), 'Deployed CSS carries the automatic dark palette')
@@ -341,7 +344,12 @@ def validate(root):
         require((root / 'dist' / '404.html').is_file(), 'Custom 404 page exists')
         require(not DASH_RANGE.search(home_text), 'Date ranges use en dashes on the homepage')
         news = profile.get('news', [])
-        require(1 <= len(news) <= 5 and [n['date'] for n in news] == sorted((n['date'] for n in news), reverse=True), 'News is short and newest first')
+        require(news and [n['date'] for n in news] == sorted((n['date'] for n in news), reverse=True), 'News runs newest first')
+        venues = {p['venue'] for p in publications if p['status'] == 'Published' and int(p['year']) >= int(news[-1]['date'][:4])}
+        require(all(any(venue in n['text'] for n in news) for venue in venues), 'Every paper published since the oldest news item has a news item')
+        for noun, total, shown in (('news', len(news), 4), ('publications', len(publications), 5), ('research', len(profile['selected_project_ids']), 3), ('code', len(profile['additional_code_ids']), 3)):
+            fold = f'More {noun}<span class="more-count">{total - shown}</span>'
+            require((fold in home_text) == (total > shown), f'A long list folds its older entries behind one control: {noun}')
         featured = {p['publication_id'] for p in profile['projects'] if p['id'] in profile['selected_project_ids']}
         require(home_text.count('<details class="bibtex">') == len(publications) + len(featured) and all(p['doi'] in home_text for p in publications), 'Every publication offers BibTeX with its DOI')
         require(home_text.count('class="publication publication-entry') == len(publications) and home_text.count('publication-entry is-selected') == len(featured), 'Complete publication list keeps the featured works, highlighted')
@@ -369,20 +377,20 @@ def validate(root):
         require('PhD (in progress)' not in home_text and 'PhD student' in home_text, 'Homepage uses current student identity')
         for project in profile['projects']:
             if project['id'] in selected:
-                require(escape(project['summary'], quote=True) in home_text, f"Selected-work conclusion appears in homepage: {project['id']}")
+                require(escape(project['summary'], quote=True) in home_plain, f"Selected-work conclusion appears in homepage: {project['id']}")
         require('20 dB' in home_text and ('clean-trained' in home_text or 'trained on clean data' in home_text) and ('reconstruct-then-segment' in home_text or 'reconstruction-first' in home_text), 'Lift homepage states its noise level, training condition and baseline')
         for project in profile['projects']:
             if project['id'] in selected:
                 chips = project.get('highlights', [])
                 require(1 <= len(chips) <= 4 and all(1 <= len(chip.split()) <= 16 and escape(chip, quote=False) in home_text for chip in chips), f"Selected work shows 1-4 concise contribution points (16 words max): {project['id']}")
                 require(len(project['summary'].split()) <= 22, f"Selected-work takeaway is one short sentence (22 words max): {project['id']}")
-        require('one-dimensional optical phased-array line patterns' in home_text, 'LDGI homepage identifies its OPA illumination setting')
+        require('one-dimensional optical phased-array line patterns' in home_plain, 'LDGI homepage identifies its OPA illumination setting')
         cv_pages = sorted((root / 'dist' / 'cv').glob('*.html'))
         require(all(all(escape(v, quote=False) in home_text for v in row['venues']) and row['years'] in home_text and len(row.get('issns', [])) == len(row['venues']) for row in profile.get('service', []))
                 and not any(re.search(r'\d+\s*(?:reviews\b|次审稿)', page.read_text(encoding='utf-8')) for page in [home_path, *cv_pages]),
                 'Peer review lists journals and years, without a count that goes stale')
         require('ten deep' not in home_text.lower() and 'eight deep networks and correlation ghost imaging' in home_text.lower(), 'Comparison repository is described as in its README (eight deep networks plus correlation ghost imaging)')
-        hero = escape(profile['narrative']['hero'], quote=True)
+        hero = ' '.join(f'<span>{escape(s, quote=True)}</span>' for s in re.split(r'(?<=[.,])\s+', profile['narrative']['hero'])).replace('part scene', 'part\u00a0scene')
         require(f'<p class="research-question">{hero}</p>' in home_text and home_text.count(hero) == 1, 'Homepage presents the canonical insight once, separate from its biography')
         require(not profile['narrative'].get('personal') or f'<p class="personal">{escape(profile["narrative"]["personal"], quote=True)}</p>' in home_text, 'Homepage shows the personal line when profile.json has one')
         require(all(f"Advisor: {escape(row['advisor'], quote=True)}" in home_plain for row in profile['education'] if row.get('advisor')), 'Homepage names the recorded advisor')
@@ -405,7 +413,7 @@ def validate(root):
         # precede one native contribution disclosure.
         articles = re.findall(r'<article class="research-entry"[^>]*>.*?</article>', home_text, re.S)
         by_path = {f['path']: f for f in figures}
-        layout_ok = len(articles) == len(figures)
+        layout_ok = len(articles) == len(figures) and all(f'<p class="work-question">{escape(p["question"], quote=True)}</p>' in home_text for p in profile['projects'])
         for article in articles:
             ar = re.search(r'style="--ar: ([0-9.]+)"', article)
             src = re.search(r'<a class="figure-link" href="([^"]+)"', article)

@@ -35,7 +35,7 @@
       "alt": "Complete LDGI OPA figure with the LNOI one-dimensional optical phased-array and grating-waveguide schematic, magnified emission region, and X- and Y-direction far-field curves with all axes and legends."
     }
   ],
-  "preview_widths": [320, 640, 1080],
+  "preview_widths": [320, 640, 1080, 2048],
   "portrait": {
     "path": "assets/portrait.webp",
     "width": 1024,
