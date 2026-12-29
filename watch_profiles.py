@@ -110,7 +110,8 @@ def check_github(profile: dict, drift: list[str]) -> None:
         if norm(user.get(field)) != norm(expected):
             drift.append(f'GitHub `{field}` is "{user.get(field)}"; expected "{expected}".')
     readme = get(f'https://raw.githubusercontent.com/{GITHUB_USER}/{GITHUB_USER}/HEAD/README.md', raw=True)
-    for phrase in (profile['narrative']['short_bio'], person['homepage']):
+    hero = profile['narrative']['hero']  # the README carries it in the banner, the rest of the short bio below
+    for phrase in (hero, profile['narrative']['short_bio'].removeprefix(hero).strip(), person['homepage']):
         if norm(phrase) not in norm(readme):
             drift.append(f'GitHub profile README lacks: "{phrase[:80]}".')
     # Each listed repository's About line is the website's code description, unless the
