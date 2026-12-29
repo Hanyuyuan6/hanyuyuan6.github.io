@@ -2,7 +2,7 @@
 """List what each platform still needs after profile.json changed, with paste-ready text.
 
 The website and CVs are generated from profile.json, but the profiles on LinkedIn, ORCID,
-ResearchGate, Google Scholar, OpenReview, GitHub and Web of Science are edited by hand.
+ResearchGate, Google Scholar, OpenReview, GitHub, Web of Science and alphaXiv are edited by hand.
 This script compares profile.json with platforms-synced.json (the values last read back
 on the platforms) and prints, platform by platform, every field that changed: the full
 new text, the text it replaces and how to read it back.
@@ -28,6 +28,7 @@ READBACK = {
     'OpenReview': 'open the profile page and compare expertise, emails and history',
     'GitHub': 'python watch_profiles.py (public API; also runs every Monday)',
     'Web of Science': 'open the author record and compare its works',
+    'alphaXiv': 'open https://www.alphaxiv.org/@yuyuan-han and compare About',
 }
 
 
@@ -60,6 +61,7 @@ def fields(profile: dict[str, Any]) -> dict[str, dict[str, str]]:
                    'Profile README lead': profile['narrative']['short_bio'],
                    'Repository About lines': '\n'.join(f"{s['name']}: {s.get('github_about', s['description'])}" for s in profile['software'])},
         'Web of Science': {'Works': papers},
+        'alphaXiv': {'About': copy['long_bio']},
     }
 
 
