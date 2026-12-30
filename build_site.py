@@ -430,7 +430,7 @@ def text_card(path: Path, title: str, lines: list[str], footer: str, source_dir:
         return ImageFont.truetype(str(source_dir / "fonts" / f"Inter-{weight}.ttf"), size * up, layout_engine=ImageFont.Layout.BASIC)
 
     def measure(text: str, font: ImageFont.FreeTypeFont, tracking: float) -> float:
-        return font.getlength(text) + tracking * font.size * (len(text) - 1)
+        return font.getlength(text) + (tracking * (len(text) - 1) - .12 * text.count("-")) * font.size
 
     def write(y: float, text: str, font: ImageFont.FreeTypeFont, colour: str, tracking: float) -> None:
         if measure(text, font, tracking) > width:
@@ -438,12 +438,13 @@ def text_card(path: Path, title: str, lines: list[str], footer: str, source_dir:
         left = float(x)
         for k, letter in enumerate(text):  # by pairs, so that kerning survives the tracking
             draw.text((left, y * up), letter, font=font, fill=colour, anchor="ls")
-            left += font.getlength(text[k:k + 2]) - font.getlength(text[k + 1:k + 2]) + tracking * font.size
+            pair = text[k:k + 2]  # the static font sets its hyphen loosely, so both sides close up
+            left += font.getlength(pair) - font.getlength(pair[1:]) + (tracking - (.06 if "-" in pair else 0)) * font.size
 
     size = next(s for s in range(132, 40, -1) if max(measure(line, face("SemiBold", s), -.028) for line in lines) <= width)
     step = 1.12 * size
     write(118, title, face("SemiBold", 42), palette["ink"], -.014)
-    first = 350 - step * (len(lines) - 1) / 2 + .36 * size
+    first = (350 if len(lines) < 3 else 318) - step * (len(lines) - 1) / 2 + .36 * size
     for k, line in enumerate(lines):
         write(first + k * step, line, face("SemiBold", size), palette["link" if k and k == len(lines) - 1 else "ink"], -.028)
     write(548, footer, face("Regular", 30), palette["muted"], -.006)
@@ -457,10 +458,18 @@ def card_version(title: str, lines: list[str], footer: str, palette: dict[str, s
     return hashlib.sha256(payload.encode("utf-8")).hexdigest()[:10]
 
 
+def halves(clause: str) -> list[str]:
+    """A long clause takes two lines of about the same length, so that the card keeps its large type."""
+    words = clause.split()
+    if len(clause) <= 30:
+        return [clause]
+    return min(([" ".join(words[:k]), " ".join(words[k:])] for k in range(1, len(words))), key=lambda rows: max(map(len, rows)))
+
+
 def social_card(profile: dict[str, Any], source_dir: Path, output_dir: Path, palette: dict[str, str]) -> str:
     """The homepage's og:image: name, statement and one identity line (the PhD only). Returns its version."""
     person = profile["person"]
-    lines = re.split(r"(?<=[.,])\s+", profile["narrative"]["hero"])
+    lines = [row for clause in re.split(r"(?<=[.,])\s+", profile["narrative"]["hero"]) for row in halves(clause)]
     footer = f'{person["position"]} · {person["institution"]}   ·   {urlsplit(person["homepage"]).netloc}'.replace("'", "’")
     text_card(output_dir / "social-card.png", person["name"], lines, footer, source_dir, palette)
     return card_version(person["name"], lines, footer, palette)

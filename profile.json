@@ -13,18 +13,18 @@
     "institution": "Xi'an Jiaotong University"
   },
   "narrative": {
-    "hero": "Physics for the instrument, learning for the scene. The image is optional.",
-    "field": "Computational imaging & robust image-free sensing",
-    "bio": "Every measurement is part scene, part instrument. I model the instrument so that its patterns and noise are not mistaken for the scene, and train networks to read the scene, with or without an image. In single-pixel sensing, physics alone recovers targets behind scattering glass, and learning straight from the measurements holds up in noise where the route through a reconstructed image falls behind.\n\nThe brain is the hardest case: photons return through the skull with arrival times shaped by both the tissue and the instrument. I now work on inferring the brain's 3D optical properties from those times, with time-domain diffuse optical tomography. My long-term aim is to help robots interpret the physical world the same way: from raw measurements and physical models.",
+    "hero": "General-purpose models for physical measurement, starting with light.",
+    "field": "Computational imaging & physical AI",
+    "bio": "Today's general-purpose models learn mostly from text and images. I develop models that learn from physical measurements: signals shaped by an instrument, buried in noise and governed by known physics. My published work in single-pixel sensing introduces illumination patterns robust to scattering and noise, and networks that segment a scene directly from raw measurements, overtaking reconstruction-based pipelines as detector noise grows.\n\nI now also work on optical brain imaging, where multiply scattered light is detected at the single-photon level. My long-term aim is to help robots perceive the physical world using raw measurements and physical models, not only camera images.",
     "direction": "",
     "welcome": "I welcome research collaborations and internships that combine measurements and physical models to help machines learn and reason reliably, with applications in scientific discovery and embodied systems.",
     "personal": "Outside the lab: basketball, fitness and travel.",
-    "resume_summary": "I use physics to account for the instrument, and learning to read the scene: shown in single-pixel sensing through scattering and noise, now extending to 3D brain imaging.",
+    "resume_summary": "I develop models that learn from physical measurements, shown in single-pixel sensing through scattering and noise and now extending to 3D brain imaging. The aim: general-purpose models for physical measurement.",
     "long_term": "",
-    "internship_summary": "PhD student in computational imaging. I combine physical models of optical instruments with deep learning to read scenes from limited, noisy measurements, across optical hardware, simulation and networks.",
-    "current_summary": "3D brain imaging with time-domain diffuse optical tomography; single-pixel sensing that adapts to its own noise, tested on an optical bench.",
-    "meta_description": "Yuyuan Han, PhD student at Xi'an Jiaotong University. Physics for the instrument, learning for the scene: image-free sensing and optical brain imaging.",
-    "short_bio": "Physics for the instrument, learning for the scene. The image is optional. I model the instrument so that its patterns and noise are not mistaken for the scene, and train networks to read the scene, with or without an image."
+    "internship_summary": "PhD student in computational imaging. I develop models that learn from physical measurements, toward general-purpose ones, with hands-on experience in optical hardware, physics simulation and deep learning.",
+    "current_summary": "General-purpose models for physical measurement; 3D brain imaging with time-domain diffuse optical tomography.",
+    "meta_description": "Yuyuan Han, PhD student at Xi'an Jiaotong University. General-purpose models for physical measurement, from single-pixel sensing to optical brain imaging.",
+    "short_bio": "General-purpose models for physical measurement, starting with light. Today's general-purpose models learn mostly from text and images. I develop models that learn from physical measurements: signals shaped by an instrument, buried in noise and governed by known physics."
   },
   "profiles": [
     {
@@ -93,9 +93,9 @@
   "projects": [
     {
       "id": "lift",
-      "title": "The Lift Spectrum · Robust image-free sensing",
+      "title": "The Lift Spectrum · Noise-robust single-pixel sensing",
       "status": "Preprint",
-      "question": "Learning for the scene",
+      "question": "Learn from the measurement",
       "summary": "As detector noise grows, direct inference overtakes reconstructing an image first, which hands the network that noise 20–70 times stronger.",
       "bullets": [
         "Showed that the mapping from single-pixel measurements to space shapes noise robustness: reconstruction-first leads on clean data, but direct inference overtakes it between 30 and 20 dB SNR (clean-trained models).",
@@ -148,7 +148,7 @@
       "id": "shsi",
       "title": "Sparse Hadamard single-pixel imaging",
       "status": "Published",
-      "question": "Physics for the instrument",
+      "question": "Design the measurement",
       "summary": "Behind ground glass, sparse Hadamard patterns recover a target that conventional patterns lose in noise, without training or priors.",
       "bullets": [
         "Tunable sparse Hadamard patterns retain orthogonality and improve noise resilience, with two training-free modes and a sparsity-dependent noise model tested in simulations and through-scattering optical experiments."
@@ -169,7 +169,7 @@
       "id": "loop",
       "title": "LDGI · Ghost imaging for optical phased-array line patterns",
       "status": "Published",
-      "question": "Physics for the instrument",
+      "question": "Correct the measurement",
       "summary": "With one-dimensional optical phased-array line patterns, standard ghost imaging returns stripes; loop differential processing recovers the object.",
       "bullets": [
         "Loop differential ghost imaging reduces spatial noise asymmetry for 1D optical phased-array line modulation; validated in simulation and with line patterns from a spatial light modulator."
@@ -189,14 +189,14 @@
   ],
   "directions": [
     {
+      "title": "General-purpose models for physical measurement",
+      "status": "Ongoing",
+      "description": "What can a model learn from measurements that text and images cannot teach it?"
+    },
+    {
       "title": "3D optical brain imaging",
       "status": "Ongoing",
       "description": "What can photon arrival times reveal about the brain in 3D? Studied with time-domain diffuse optical tomography."
-    },
-    {
-      "title": "Sensors that adapt to their own noise",
-      "status": "Ongoing",
-      "description": "Which patterns are worth projecting, and when has a sensor measured enough? Tested on an optical bench."
     }
   ],
   "publications": [
@@ -535,27 +535,27 @@
     }
   ],
   "platform_copy": {
-    "github_bio": "Physics for the instrument, learning for the scene. The image is optional. Computational imaging · Image-free sensing · Optical tomography.",
-    "linkedin_headline": "PhD student at Xi'an Jiaotong University | Computational imaging & robust image-free sensing",
-    "researchgate_bio": "Physics for the instrument, learning for the scene. The image is optional. I model the instrument so that its patterns and noise are not mistaken for the scene, and train networks to read the scene, with or without an image.\n\nI welcome research collaborations and internships that combine measurements and physical models to help machines learn and reason reliably, with applications in scientific discovery and embodied systems.",
-    "long_bio": "I am a PhD student at Xi'an Jiaotong University. Physics for the instrument, learning for the scene. The image is optional. Every measurement is part scene, part instrument. I model the instrument so that its patterns and noise are not mistaken for the scene, and train networks to read the scene, with or without an image. In single-pixel sensing, physics alone recovers targets behind scattering glass, and learning straight from the measurements holds up in noise where the route through a reconstructed image falls behind.\n\nThe brain is the hardest case: photons return through the skull with arrival times shaped by both the tissue and the instrument. I now work on inferring the brain's 3D optical properties from those times, with time-domain diffuse optical tomography. My long-term aim is to help robots interpret the physical world the same way: from raw measurements and physical models.",
+    "github_bio": "General-purpose models for physical measurement, starting with light. Computational imaging · Physical AI · Single-pixel sensing.",
+    "linkedin_headline": "PhD student at Xi'an Jiaotong University | Computational imaging & physical AI",
+    "researchgate_bio": "General-purpose models for physical measurement, starting with light. Today's general-purpose models learn mostly from text and images. I develop models that learn from physical measurements: signals shaped by an instrument, buried in noise and governed by known physics.\n\nI welcome research collaborations and internships that combine measurements and physical models to help machines learn and reason reliably, with applications in scientific discovery and embodied systems.",
+    "long_bio": "I am a PhD student at Xi'an Jiaotong University. General-purpose models for physical measurement, starting with light. Today's general-purpose models learn mostly from text and images. I develop models that learn from physical measurements: signals shaped by an instrument, buried in noise and governed by known physics. My published work in single-pixel sensing introduces illumination patterns robust to scattering and noise, and networks that segment a scene directly from raw measurements, overtaking reconstruction-based pipelines as detector noise grows.\n\nI now also work on optical brain imaging, where multiply scattered light is detected at the single-photon level. My long-term aim is to help robots perceive the physical world using raw measurements and physical models, not only camera images.",
     "keywords": [
       "Computational Imaging",
+      "Physical AI",
       "Single-Pixel Imaging",
-      "Image-Free Sensing",
       "Optical Tomography",
       "Inverse Problems"
     ],
-    "orcid_bio": "I am a PhD student at Xi'an Jiaotong University. Physics for the instrument, learning for the scene. The image is optional. Every measurement is part scene, part instrument. I model the instrument so that its patterns and noise are not mistaken for the scene, and train networks to read the scene, with or without an image. In single-pixel sensing, physics alone recovers targets behind scattering glass, and learning straight from the measurements holds up in noise where the route through a reconstructed image falls behind.\n\nThe brain is the hardest case: photons return through the skull with arrival times shaped by both the tissue and the instrument. I now work on inferring the brain's 3D optical properties from those times, with time-domain diffuse optical tomography. My long-term aim is to help robots interpret the physical world the same way: from raw measurements and physical models.\n\nI welcome research collaborations and internships that combine measurements and physical models to help machines learn and reason reliably, with applications in scientific discovery and embodied systems.",
-    "linkedin_about": "Physics for the instrument, learning for the scene. The image is optional.\n\nI am a PhD student at Xi'an Jiaotong University. Every measurement is part scene, part instrument. I model the instrument so that its patterns and noise are not mistaken for the scene, and train networks to read the scene, with or without an image. In single-pixel sensing, physics alone recovers targets behind scattering glass, and learning straight from the measurements holds up in noise where the route through a reconstructed image falls behind. That reversal was measured in single-pixel segmentation: reconstructing first leads on clean measurements, direct inference leads once detector noise grows, with all models trained on clean data.\n\nThe brain is the hardest case: photons return through the skull with arrival times shaped by both the tissue and the instrument. I now work on inferring the brain's 3D optical properties from those times, with time-domain diffuse optical tomography. My long-term aim is to help robots interpret the physical world the same way: from raw measurements and physical models.\n\nMy background includes electro-optic device modeling and optical-system integration. I develop open-source tools for research experiments and review for computational imaging and optics journals.\n\nI welcome research collaborations and internships that combine measurements and physical models to help machines learn and reason reliably, with applications in scientific discovery and embodied systems.",
-    "linkedin_about_zh": "仪器归物理，场景归学习，成像并非必需。\n\n我是西安交通大学博士研究生。每个测量值里，既有场景，也有仪器。我为仪器建模，不让它的图案和噪声被当成场景；再训练网络看懂场景，不论是否先成像。在单像素感知里，只靠物理就能隔着散射介质找回目标；直接从测量学，在噪声里依然可靠。以单像素分割为例：无噪声时先重建图像更准，探测器噪声一大，直接从测量推断反超；比较中的模型都只用无噪声数据训练。\n\n大脑是最难的情形：光子穿过颅骨回来，到达时间里既有组织的响应，也有仪器自己的响应。目前我用时域漫射光学层析，从这些时间推断大脑的三维光学性质。长期希望帮助机器人也这样理解物理世界：从原始测量和物理模型出发。\n\n我也具备电光器件建模与光学系统集成经验，开发服务科研实验的开源工具，并担任计算成像与光学期刊审稿人。\n\n欢迎交流研究合作与科研实习机会，共同探索如何结合测量数据与物理模型，让机器更可靠地学习和推理，服务科学发现与具身智能。",
+    "orcid_bio": "I am a PhD student at Xi'an Jiaotong University. General-purpose models for physical measurement, starting with light. Today's general-purpose models learn mostly from text and images. I develop models that learn from physical measurements: signals shaped by an instrument, buried in noise and governed by known physics. My published work in single-pixel sensing introduces illumination patterns robust to scattering and noise, and networks that segment a scene directly from raw measurements, overtaking reconstruction-based pipelines as detector noise grows.\n\nI now also work on optical brain imaging, where multiply scattered light is detected at the single-photon level. My long-term aim is to help robots perceive the physical world using raw measurements and physical models, not only camera images.\n\nI welcome research collaborations and internships that combine measurements and physical models to help machines learn and reason reliably, with applications in scientific discovery and embodied systems.",
+    "linkedin_about": "General-purpose models for physical measurement, starting with light.\n\nI am a PhD student at Xi'an Jiaotong University. Today's general-purpose models learn mostly from text and images. I develop models that learn from physical measurements: signals shaped by an instrument, buried in noise and governed by known physics. My published work in single-pixel sensing introduces illumination patterns robust to scattering and noise, and networks that segment a scene directly from raw measurements, overtaking reconstruction-based pipelines as detector noise grows.\n\nI now also work on optical brain imaging, where multiply scattered light is detected at the single-photon level. My long-term aim is to help robots perceive the physical world using raw measurements and physical models, not only camera images.\n\nMy background includes electro-optic device modeling and optical-system integration. I develop open-source tools for research experiments and review for computational imaging and optics journals.\n\nI welcome research collaborations and internships that combine measurements and physical models to help machines learn and reason reliably, with applications in scientific discovery and embodied systems.",
+    "linkedin_about_zh": "面向物理测量的通用模型，从光开始。\n\n我是西安交通大学博士研究生。今天的通用模型主要从文字和图像里学习。我研究能从物理测量中学习的模型：这些信号由仪器调制，伴随噪声，又服从已知的物理规律。已发表的工作集中在单像素感知：设计对散射和噪声鲁棒的照明图案，训练网络直接从原始测量中分割场景，探测器噪声变大时，准确率超过先重建图像的做法。\n\n目前我也做光学脑成像：光经多次散射后，要在单光子水平上探测。长期希望帮助机器人用原始测量和物理模型感知物理世界，而不只靠相机图像。\n\n我也具备电光器件建模与光学系统集成经验，开发服务科研实验的开源工具，并担任计算成像与光学期刊审稿人。\n\n欢迎交流研究合作与科研实习机会，共同探索如何结合测量数据与物理模型，让机器更可靠地学习和推理，服务科学发现与具身智能。",
     "linkedin_featured_lift": "Direct inference overtakes image reconstruction as detector noise grows. Simulation study with an optical-bench proof of concept.",
     "linkedin_featured_site_title": "Academic homepage",
     "linkedin_featured_lift_title": "The Lift Spectrum (2026)",
     "linkedin_featured_lift_url": "https://arxiv.org/abs/2607.22077v3",
     "linkedin_featured_resume_title": "Internship résumé (PDF)",
     "linkedin_featured_resume_url": "https://hanyuyuan6.github.io/cv/Yuyuan_Han_Internship_Resume.pdf",
-    "linkedin_featured_site": "Research, publications and CV in computational imaging and robust image-free sensing.",
+    "linkedin_featured_site": "Research, publications and CV in computational imaging and physical AI.",
     "linkedin_featured_resume": "One-page résumé (PDF): optical measurement design for single-pixel imaging and networks that operate directly on the measurements.",
     "researchgate_activity": "Current research: time-domain diffuse optical tomography for 3D brain imaging.",
     "openreview_expertise": [
@@ -564,7 +564,7 @@
       "Optical Tomography"
     ],
     "github_company": "Xi'an Jiaotong University",
-    "linkedin_headline_zh": "西安交通大学博士研究生｜计算成像与鲁棒免成像感知",
+    "linkedin_headline_zh": "西安交通大学博士研究生｜计算成像与物理 AI",
     "openreview_expertise_start_years": [
       2022,
       2022,

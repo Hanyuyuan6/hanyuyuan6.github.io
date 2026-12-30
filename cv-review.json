@@ -1,29 +1,29 @@
 {
-  "reviewed_on": "2026-12-29",
-  "method": "Rebuilt all four PDFs for the new design and narrative: black headings, grey for conditions and sources, violet for links only, no rules, one spacing scale; the summary lines, the current-research line and the software lines were rewritten, and the internship variants gained the expected graduation year. All six pages (three of the English CVs, three of the Chinese variants kept outside this repository) were rendered with Poppler at 100 dpi and viewed in full, checking page counts, line ends, wrapping, spacing and footer clearance.",
-  "source_fingerprint": "98398176a33332339eba9aeab8b5d574a6587ccb11863752d1c339615747ef03",
+  "reviewed_on": "2026-12-30",
+  "method": "Rebuilt all four PDFs for the new storyline: the field line, the summary, the title of the first selected work and the current-research line were rewritten; the layout is unchanged. All six pages (three of the English CVs, three of the Chinese variants kept outside this repository) were rendered with Poppler at 100 dpi and viewed in full, checking page counts, line ends, wrapping, spacing and footer clearance.",
+  "source_fingerprint": "6d0e67e0c8376a005dbdeba8ee0b792549a6826441320f2d8be1fc4f7b1ca64c",
   "pdf_sha256": {
-    "Yuyuan_Han_Academic_CV.pdf": "5368ba17c8edb9e83b2e3f9e40ec03a6dfde5ddd07b4f3b245062e1d86c441d4",
-    "Yuyuan_Han_Internship_Resume.pdf": "fdf487fc8919de377f2eda16e2466b4f7333c2a52ea7cadabd3527170741dd82"
+    "Yuyuan_Han_Academic_CV.pdf": "fdbbd29909485fb3373bec6ce0ac7bb137acfcb1805a4163ebaa6e2751b2efef",
+    "Yuyuan_Han_Internship_Resume.pdf": "595f26655466c3563a2f0b54b125f6fda0713982834f72654ea54345025426db"
   },
   "html_visual_qa": "Generated HTML source checked: localized homepage/PDF actions, sibling download targets, link-preview tags, mobile typography rules and print suppression. Browser rendering at desktop, tablet and phone widths is checked by check_layout.py in CI.",
-  "reviewed_at": "2026-12-29T23:02:02+01:00",
+  "reviewed_at": "2026-12-30T08:22:55+01:00",
   "timezone": "Europe/Rome",
   "reviewed_pages": [
     {
       "id": "academic-en-page-1",
-      "render_sha256": "f3ad470761a53360d167ead6a2b91146b35ce0c47de0fdfc7598e98e331c076d",
-      "pdf_sha256": "5368ba17c8edb9e83b2e3f9e40ec03a6dfde5ddd07b4f3b245062e1d86c441d4"
+      "render_sha256": "9498f0a01069a7122699bdbbadb853e29cf7895ef776e769f49cc61623ba94d4",
+      "pdf_sha256": "fdbbd29909485fb3373bec6ce0ac7bb137acfcb1805a4163ebaa6e2751b2efef"
     },
     {
       "id": "academic-en-page-2",
       "render_sha256": "675a6c8a00329078f6b2860b67a0a78873d2efaf7df9d1036f50ca53b922171e",
-      "pdf_sha256": "5368ba17c8edb9e83b2e3f9e40ec03a6dfde5ddd07b4f3b245062e1d86c441d4"
+      "pdf_sha256": "fdbbd29909485fb3373bec6ce0ac7bb137acfcb1805a4163ebaa6e2751b2efef"
     },
     {
       "id": "internship-en-page-1",
-      "render_sha256": "f3173a400a980bad5308cd905325edcb7875f143df967112b239df340282946a",
-      "pdf_sha256": "fdf487fc8919de377f2eda16e2466b4f7333c2a52ea7cadabd3527170741dd82"
+      "render_sha256": "2919103837ca0d1cfaba91430347226c7f91428f5042ff025c7f479349051d0c",
+      "pdf_sha256": "595f26655466c3563a2f0b54b125f6fda0713982834f72654ea54345025426db"
     }
   ]
 }

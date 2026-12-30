@@ -1,11 +1,11 @@
 {
   "schema_version": 2,
-  "built_at": "2026-12-29T22:01:16.229658+00:00",
-  "source_fingerprint": "98398176a33332339eba9aeab8b5d574a6587ccb11863752d1c339615747ef03",
+  "built_at": "2026-12-30T07:21:14.472781+00:00",
+  "source_fingerprint": "6d0e67e0c8376a005dbdeba8ee0b792549a6826441320f2d8be1fc4f7b1ca64c",
   "inputs": {
     "profile": {
       "path": "profile.json",
-      "sha256": "8e3a7c2b79e01dfa32e5543303ff4037e49ff4a5ea916a54bfdc2024b0ba6df5"
+      "sha256": "a2b319d55522763556d0a1eea6dfea5c94be5e1a5924fd53f4cb5931b2acca88"
     },
     "template": {
       "path": "build_cv.py",
@@ -13,7 +13,7 @@
     },
     "variants": {
       "path": "cv-variants.json",
-      "sha256": "4f7087351edd5d5a30805e5e56647376ad79e0bf4380b67951b7c7b8144de950"
+      "sha256": "47fbfa88cb3b390dce3781e8914c69359edecf799f8a1dcf45b7403cedbafaca"
     },
     "theme": {
       "path": "theme.json",
@@ -61,26 +61,26 @@
         "Author": "Yuyuan Han",
         "CreationDate": "D:20261213000000+00'00'",
         "Creator": "Yuyuan Han",
-        "Keywords": "Computational Imaging, Single-Pixel Imaging, Image-Free Sensing, Optical Tomography, Inverse Problems",
+        "Keywords": "Computational Imaging, Physical AI, Single-Pixel Imaging, Optical Tomography, Inverse Problems",
         "ModDate": "D:20261213000000+00'00'",
         "Producer": "",
-        "Subject": "Computational imaging & robust image-free sensing",
+        "Subject": "Computational imaging & physical AI",
         "Title": "Yuyuan Han | Academic CV",
         "Trapped": "/False"
       },
       "pdf": {
         "path": "Yuyuan_Han_Academic_CV.pdf",
-        "sha256": "5368ba17c8edb9e83b2e3f9e40ec03a6dfde5ddd07b4f3b245062e1d86c441d4",
-        "bytes": 58647
+        "sha256": "fdbbd29909485fb3373bec6ce0ac7bb137acfcb1805a4163ebaa6e2751b2efef",
+        "bytes": 58616
       },
       "html": {
         "path": "Yuyuan_Han_Academic_CV.html",
-        "sha256": "5febb85a6b418e615565570ee8f871e7096fa13d4461af248309f33dbc4eb777",
-        "bytes": 16763
+        "sha256": "321aa8bcd7638e8ad3eae398561985dce7c8bd93bf07e57e4a465b40ccf24f65",
+        "bytes": 16753
       },
       "checks": {
         "page_count": 2,
-        "extracted_characters": 5792,
+        "extracted_characters": 5796,
         "embedded_fonts": [
           "/AAAAAA+NotoSans-Bold",
           "/AAAAAA+NotoSans-Italic",
@@ -369,7 +369,7 @@
             "source": "narrative.resume_summary",
             "top": 692.65,
             "bottom": 661.65,
-            "text": "I use physics to account for the instrument, and learning to read the scene: shown in single-pixel sensing through scattering and noise, now extending to 3D brain imaging."
+            "text": "I develop models that learn from physical measurements, shown in single-pixel sensing through scattering and noise and now extending to 3D brain imaging. The aim: general-purpose models for physical measurement."
           },
           {
             "page": 1,
@@ -441,7 +441,7 @@
             "source": "projects.lift",
             "top": 487.35,
             "bottom": 472.25,
-            "text": "The Lift Spectrum · Robust image-free sensing"
+            "text": "The Lift Spectrum · Noise-robust single-pixel sensing"
           },
           {
             "page": 1,
@@ -528,31 +528,31 @@
             "kind": "body",
             "source": "narrative.current_summary",
             "top": 227.05,
-            "bottom": 194.05,
-            "text": "3D brain imaging with time-domain diffuse optical tomography; single-pixel sensing that adapts to its own noise, tested on an optical bench."
+            "bottom": 207.05,
+            "text": "General-purpose models for physical measurement; 3D brain imaging with time-domain diffuse optical tomography."
           },
           {
             "page": 1,
             "kind": "section",
             "source": "",
-            "top": 194.05,
-            "bottom": 160.05,
+            "top": 207.05,
+            "bottom": 173.05,
             "text": "Award & Service"
           },
           {
             "page": 1,
             "kind": "body",
             "source": "awards[0]",
-            "top": 160.05,
-            "bottom": 145.05,
+            "top": 173.05,
+            "bottom": 158.05,
             "text": "2024 · Second Prize, National Post-Graduate Mathematical Contest in Modeling · Code"
           },
           {
             "page": 1,
             "kind": "body",
             "source": "service[0]",
-            "top": 145.05,
-            "bottom": 117.05,
+            "top": 158.05,
+            "bottom": 130.05,
             "text": "Reviewer · IEEE Transactions on Image Processing, IEEE Transactions on Computational Imaging, Optics Express, Optics Letters (2025–2026)"
           },
           {
@@ -781,26 +781,26 @@
         "Author": "Yuyuan Han",
         "CreationDate": "D:20261213000000+00'00'",
         "Creator": "Yuyuan Han",
-        "Keywords": "Computational Imaging, Single-Pixel Imaging, Image-Free Sensing, Optical Tomography, Inverse Problems",
+        "Keywords": "Computational Imaging, Physical AI, Single-Pixel Imaging, Optical Tomography, Inverse Problems",
         "ModDate": "D:20261213000000+00'00'",
         "Producer": "",
-        "Subject": "Computational imaging & robust image-free sensing",
+        "Subject": "Computational imaging & physical AI",
         "Title": "Yuyuan Han | Research Internship Résumé",
         "Trapped": "/False"
       },
       "pdf": {
         "path": "Yuyuan_Han_Internship_Resume.pdf",
-        "sha256": "fdf487fc8919de377f2eda16e2466b4f7333c2a52ea7cadabd3527170741dd82",
-        "bytes": 35037
+        "sha256": "595f26655466c3563a2f0b54b125f6fda0713982834f72654ea54345025426db",
+        "bytes": 35011
       },
       "html": {
         "path": "Yuyuan_Han_Internship_Resume.html",
-        "sha256": "beb07d369bc0fa0318eeed6d6352bee86146f1a2dca7f05e8ab1d1ffc95a3992",
-        "bytes": 10878
+        "sha256": "9ef6550354ffdf2f71b97c947bb16e1fb1a1175a32d814c7e29c5c93d5c00dea",
+        "bytes": 10830
       },
       "checks": {
         "page_count": 1,
-        "extracted_characters": 2699,
+        "extracted_characters": 2665,
         "embedded_fonts": [
           "/AAAAAA+NotoSans-Bold",
           "/AAAAAA+NotoSans-Regular"
@@ -919,7 +919,7 @@
       },
       "layout": {
         "page_count": 1,
-        "lowest_content_y": 103.45,
+        "lowest_content_y": 115.75,
         "positions": [
           {
             "page": 1,
@@ -927,7 +927,7 @@
             "source": "narrative.internship_summary",
             "top": 697.05,
             "bottom": 667.45,
-            "text": "PhD student in computational imaging. I combine physical models of optical instruments with deep learning to read scenes from limited, noisy measurements, across optical hardware, simulation and networks."
+            "text": "PhD student in computational imaging. I develop models that learn from physical measurements, toward general-purpose ones, with hands-on experience in optical hardware, physics simulation and deep learning."
           },
           {
             "page": 1,
@@ -999,7 +999,7 @@
             "source": "projects.lift",
             "top": 504.05,
             "bottom": 489.65,
-            "text": "The Lift Spectrum · Robust image-free sensing"
+            "text": "The Lift Spectrum · Noise-robust single-pixel sensing"
           },
           {
             "page": 1,
@@ -1086,63 +1086,63 @@
             "kind": "body",
             "source": "narrative.current_summary",
             "top": 265.55,
-            "bottom": 233.95,
-            "text": "3D brain imaging with time-domain diffuse optical tomography; single-pixel sensing that adapts to its own noise, tested on an optical bench."
+            "bottom": 246.25,
+            "text": "General-purpose models for physical measurement; 3D brain imaging with time-domain diffuse optical tomography."
           },
           {
             "page": 1,
             "kind": "section",
             "source": "",
-            "top": 233.95,
-            "bottom": 202.95,
+            "top": 246.25,
+            "bottom": 215.25,
             "text": "Open Source & Tools"
           },
           {
             "page": 1,
             "kind": "body",
             "source": "internship_technical[0]",
-            "top": 202.95,
-            "bottom": 189.65,
+            "top": 215.25,
+            "bottom": 201.95,
             "text": "Open source · remote-gpu-trainer, an agent skill for Claude Code and Codex that runs and verifies GPU experiments"
           },
           {
             "page": 1,
             "kind": "body",
             "source": "internship_technical[1]",
-            "top": 189.65,
-            "bottom": 176.35,
+            "top": 201.95,
+            "bottom": 188.65,
             "text": "Tools & lab · PyTorch, MATLAB, COMSOL; DMD/SLM illumination, single-pixel detection, optical system integration"
           },
           {
             "page": 1,
             "kind": "body",
             "source": "internship_technical[2]",
-            "top": 176.35,
-            "bottom": 163.05,
+            "top": 188.65,
+            "bottom": 175.35,
             "text": "Device modeling · Geometry optimization of electro-optic phased arrays for beam steering"
           },
           {
             "page": 1,
             "kind": "section",
             "source": "",
-            "top": 163.05,
-            "bottom": 132.05,
+            "top": 175.35,
+            "bottom": 144.35,
             "text": "Award & Service"
           },
           {
             "page": 1,
             "kind": "body",
             "source": "awards[0]",
-            "top": 132.05,
-            "bottom": 117.75,
+            "top": 144.35,
+            "bottom": 130.05,
             "text": "2024 · Second Prize, National Post-Graduate Mathematical Contest in Modeling · Code"
           },
           {
             "page": 1,
             "kind": "body",
             "source": "service[0]",
-            "top": 117.75,
-            "bottom": 103.45,
+            "top": 130.05,
+            "bottom": 115.75,
             "text": "Reviewer · IEEE TIP, IEEE TCI, Optics Express, Optics Letters (2025–2026)"
           }
         ]

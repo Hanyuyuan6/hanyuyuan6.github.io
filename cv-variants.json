@@ -112,9 +112,9 @@
     }
   ],
   "zh": {
-    "field": "计算成像与鲁棒免成像感知",
-    "summary": "用物理算清仪器，用学习看懂场景：已在单像素感知的散射与噪声下验证，正延伸到三维脑成像。",
-    "direction": "基于原始光学测量的鲁棒机器感知：结构光照明设计、单像素成像重建与免成像感知。",
+    "field": "计算成像与物理 AI",
+    "summary": "研究面向物理测量的通用模型：从散射和噪声中的单像素感知做起，正延伸到三维脑成像。",
+    "direction": "从原始光学测量中学习的机器感知：结构光照明设计、单像素成像重建与直接推断。",
     "location": "意大利米兰",
     "education": {
       "Xi'an Jiaotong University": {
@@ -138,7 +138,7 @@
     },
     "projects": {
       "lift": {
-        "title": "The Lift Spectrum：鲁棒免成像单像素感知",
+        "title": "The Lift Spectrum：抗噪的单像素感知",
         "status": "预印本",
         "role": "第一作者",
         "bullets": [
@@ -186,8 +186,8 @@
       "LDGI": "面向一维光学相控阵线图案照明的循环差分鬼成像（MATLAB）。",
       "TGIs-Entry": "传统、差分与归一化鬼成像的参考实现（MATLAB）。"
     },
-    "internship_summary": "计算成像方向博士研究生，把光学仪器的物理模型和深度学习结合起来，从有限、含噪的测量中读懂场景。",
-    "current_summary": "面向三维脑成像的时域漫射光学层析；能按自身噪声调整的单像素感知与光学平台实验。",
+    "internship_summary": "计算成像方向博士研究生，研究能从物理测量中学习的通用模型，工作覆盖光学硬件、物理仿真与深度网络。",
+    "current_summary": "面向物理测量的通用模型；面向三维脑成像的时域漫射光学层析。",
     "internship_technical": [
       {
         "label": "开源",
@@ -206,7 +206,7 @@
     ]
   },
   "translation_source_hashes": {
-    "lift": "794855786e3da1aea83be7fcbb88f513e6709f36df0e5ebf772175047e7b5030",
+    "lift": "da9b9fe35899daf6aac651579696febe09627cc3ca1872c1345a467d7f6a69fe",
     "shsi": "f8a51d7fa652bd56b32e6665cb428a2f60f2134812ef54a5a2722878a749c344",
     "loop": "863f250705162d6b51b8d9a76c382f75701043c3a090e9c73bf66e71542b9a03"
   }
