@@ -3,8 +3,8 @@
 
 profile.json is the single source of truth. This script reads what public APIs expose,
 ORCID (works, biography, keywords, links, public emails, other names, affiliations,
-peer reviews) and GitHub (profile fields, the profile README and each listed repository's
-About line), and reports every
+peer reviews), GitHub (profile fields, the profile README and each listed repository's
+About line) and OpenAlex (name, ORCID iD and works of the author page), and reports every
 field that no longer matches. The issue holds only those public values; for platforms
 without a public API, sync_platforms.py lists the values locally. It never edits a
 platform. Without GITHUB_TOKEN it only prints.
@@ -24,6 +24,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 ORCID = '0009-0005-7643-6331'
 GITHUB_USER = 'Hanyuyuan6'
+OPENALEX = 'A5101544941'
 TITLE = 'Public profiles out of sync with profile.json'
 
 
@@ -126,10 +127,29 @@ def check_github(profile: dict, drift: list[str]) -> None:
             drift.append(f'GitHub {match[2]} About is "{about}"; expected "{expected}".')
 
 
+def check_openalex(profile: dict, drift: list[str]) -> None:
+    # OpenAlex fills an author page by matching names: a namesake's papers can get in and
+    # a paper can go missing.
+    agent, name = {'User-Agent': 'profile-watch'}, profile['person']['name']
+    author = get(f'https://api.openalex.org/authors/{OPENALEX}', agent)
+    if norm(author['display_name']) != name:
+        drift.append(f'OpenAlex shows the name "{author["display_name"]}"; expected "{name}".')
+    if not (author.get('orcid') or '').endswith(ORCID):
+        drift.append(f'OpenAlex links ORCID {author.get("orcid")}; expected {ORCID}.')
+    works = get(f'https://api.openalex.org/works?filter=author.id:{OPENALEX}&include_xpac=true&per_page=100', agent)['results']
+    # A work without a DOI goes by its OpenAlex id. Supplements are separate works there.
+    listed = {(w['doi'] or w['id']).removeprefix('https://doi.org/').lower() for w in works if w['type'] != 'supplementary-materials'}
+    known = {p['doi'].lower() for p in profile['publications']}
+    if listed - known:
+        drift.append(f'OpenAlex credits works the site lacks: {sorted(listed - known)}.')
+    if known - listed:
+        drift.append(f'The site lists DOIs OpenAlex lacks: {sorted(known - listed)}.')
+
+
 def main() -> int:
     profile = json.loads((ROOT / 'profile.json').read_text(encoding='utf-8'))
     drift: list[str] = []
-    for check in (check_orcid, check_github):
+    for check in (check_orcid, check_github, check_openalex):
         try:
             check(profile, drift)
         except Exception as error:  # a platform outage must not hide the other checks
